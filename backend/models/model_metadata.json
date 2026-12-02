@@ -1,0 +1,64 @@
+{
+  "dataset_rows": {
+    "harm_ml_rows": 1222,
+    "benefit_ml_rows": 158,
+    "deployments": 85
+  },
+  "metrics": {
+    "harm_rf": {
+      "r2": 0.4511,
+      "mae": 0.0784
+    },
+    "harm_xgb": {
+      "r2": 0.4505,
+      "mae": 0.0789
+    },
+    "tradeoff_poly_ridge": {
+      "r2": 0.4419,
+      "mae": 0.0802
+    },
+    "escalation_logit": {
+      "accuracy": 0.7673,
+      "roc_auc": 0.8331
+    },
+    "benefit_ridge": {
+      "r2": 0.5742,
+      "mae": 8.0555
+    },
+    "benefit_rf": {
+      "r2": 0.6445,
+      "mae": 7.4191
+    }
+  },
+  "harm_feature_importances": {
+    "Harm_Category": 0.7137,
+    "Human_Oversight_Level": 0.0709,
+    "Human_Only_Work_Percentage": 0.0442,
+    "Exposure_Count": 0.0215,
+    "Collaborative_Work_Percentage": 0.0185,
+    "Actual_Replacement_Percentage": 0.0177,
+    "AI_Accuracy": 0.016,
+    "Data_Sensitivity_Class": 0.0158,
+    "AI_Only_Work_Percentage": 0.0136,
+    "Field": 0.013,
+    "Harm_Dimension": 0.0098,
+    "Human_Appeal_Mechanism": 0.0097,
+    "Privacy_Safeguards": 0.0064,
+    "Security_Controls": 0.0054,
+    "Continuous_Monitoring": 0.0048,
+    "Decision_Stakes_Level": 0.0038,
+    "Independent_Audit": 0.0035,
+    "Transparency_Mechanism": 0.0032,
+    "Fallback_Mechanism": 0.0032,
+    "AI_Capability_Level": 0.0028,
+    "Population_Vulnerability_Level": 0.0025
+  },
+  "benefit_p95_normalizers": {
+    "ACCESSIBILITY": 74.65,
+    "ACCURACY": 29.73,
+    "COST_REDUCTION": 44.72,
+    "NEW_WORK_OPPORTUNITIES": 35.32,
+    "PRODUCTIVITY": 37.85,
+    "REDUCED_PROCESSING_TIME": 59.61
+  }
+}

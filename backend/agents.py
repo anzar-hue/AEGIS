@@ -1,178 +1,287 @@
 import json
-import time
-from typing import Dict, Any
+from typing import Any, Dict, List
 
-from llm_fallback import generate_with_fallback
-from math_engine import (
-    compute_individual_severity,
-    agent_3_rule_based_evaluator,
-    CONFIRMATION_WEIGHTS,
-)
+try:
+    from .llm_client import UnifiedLLMClient
+    from .math_engine import MathAndMLEngine
+except ImportError:
+    from llm_client import UnifiedLLMClient
+    from math_engine import MathAndMLEngine
+
+VALID_FIELDS = [
+    "Recruitment & HR", "Public Administration", "Finance & Insurance",
+    "Software & IT", "Healthcare", "Education", "Customer Service",
+    "Legal Services", "Transportation & Logistics", "Retail", "Manufacturing",
+]
+
+VALID_HARM_CATEGORIES = [
+    "DISCRIMINATION", "DENIAL_OF_APPEAL", "EMPLOYMENT_TERMINATION",
+    "DATA_EXPOSURE", "LOSS_OF_HUMAN_CONTROL", "JOB_DISPLACEMENT",
+    "WORKLOAD_OR_ROLE_CHANGE", "UNAUTHORIZED_DATA_COLLECTION",
+    "AUTONOMY_RESTRICTION", "LACK_OF_TRANSPARENCY", "OPPORTUNITY_REDUCTION",
+    "MANIPULATION", "LACK_OF_ACCOUNTABILITY", "UNJUSTIFIED_AUTOMATED_DECISION",
+]
+
+VALID_BENEFIT_CATEGORIES = [
+    "REDUCED_PROCESSING_TIME", "COST_REDUCTION", "PRODUCTIVITY",
+    "ACCESSIBILITY", "ACCURACY", "NEW_WORK_OPPORTUNITIES",
+]
 
 
-def agent_1_predicate_extractor(report_text: str) -> Dict[str, Any]:
-    """
-    AGENT 1 (LLM): Converts raw natural-language incident report into
-    structured predicates, controlled harm category, confirmation status,
-    and proposed 1–5 severity dimension levels.
-    """
-    t0 = time.perf_counter()
+class FourAgentOrchestrator:
+    def __init__(self):
+        self.llm = UnifiedLLMClient()
+        self.engine = MathAndMLEngine()
 
-    prompt = f"""
-You are Agent 1 (Predicate Extractor) in the AEGIS-HIA framework.
-Extract structured data from this AI incident report and return STRICT JSON ONLY:
+    # =========================================================================
+    # AGENT 1: SENTINEL (Predicate & Parameter Extractor)
+    # =========================================================================
+    def run_sentinel_extractor(self, scenario_text: str) -> Dict[str, Any]:
+        system_prompt = f"""
+You are SENTINEL (Agent 1 — Predicate & Parameter Extractor) in AEGIS-HIA (AgenticX 2.0).
+Read the AI deployment/incident scenario and extract verifiable structured parameters. Do NOT compute final scores.
+
+Return strict JSON:
 {{
-  "harm_category": "<one of: JOB_DISPLACEMENT, EMPLOYMENT_TERMINATION, WAGE_REDUCTION, DESKILLING, EMPLOYMENT_INSTABILITY, WORKPLACE_MONITORING, UNAUTHORIZED_DATA_COLLECTION, DATA_EXPOSURE, PRIVACY_VIOLATION, DISCRIMINATION, UNJUSTIFIED_AUTOMATED_DECISION, LOSS_OF_HUMAN_CONTROL, DENIAL_OF_APPEAL, LACK_OF_ACCOUNTABILITY, LACK_OF_TRANSPARENCY, SURVEILLANCE, AUTONOMY_RESTRICTION, MANIPULATION>",
-  "harm_dimension": "<EMPLOYMENT or SOVEREIGNTY>",
-  "harm_confirmation_status": "<CONFIRMED, ALLEGED, SUSPECTED, or UNKNOWN>",
-  "predicates": [
-    {{"predicate_name": "<CamelCasePredicate>", "args": ["AI_System", "Affected_Person"], "assertion_status": "<CONFIRMED|ALLEGED|NEGATED|HYPOTHETICAL>"}}
+  "scenario_title": "Short 5-8 word title",
+  "context_summary": "1-2 sentence summary of who is affected",
+  "benefit_category": "One of {VALID_BENEFIT_CATEGORIES}",
+  "deployment_knobs": {{
+    "Field": "One of {VALID_FIELDS}",
+    "AI_Capability_Level": "BASIC_RULE_ASSISTED | ML_ASSISTED | AUTONOMOUS_AGENT",
+    "AI_Only_Work_Percentage": 0-100,
+    "Human_Only_Work_Percentage": 0-100,
+    "Collaborative_Work_Percentage": 0-100,
+    "Actual_Replacement_Percentage": 0-100,
+    "AI_Accuracy": 0.50-0.99,
+    "Exposure_Count": integer,
+    "Human_Oversight_Level": "NONE | ON_REQUEST | HUMAN_ON_LOOP | HUMAN_IN_LOOP",
+    "Independent_Audit": "YES | NO",
+    "Privacy_Safeguards": "NONE | BASIC | STRONG",
+    "Security_Controls": "NONE | BASIC | STRONG",
+    "Transparency_Mechanism": "NONE | NOTICE_ONLY | FULL",
+    "Human_Appeal_Mechanism": "NONE | LIMITED | FULL",
+    "Continuous_Monitoring": "YES | NO",
+    "Fallback_Mechanism": "YES | NO",
+    "Data_Sensitivity_Class": "LOW | MEDIUM | HIGH",
+    "Decision_Stakes_Level": "LOW | MEDIUM | HIGH",
+    "Population_Vulnerability_Level": "LOW | MEDIUM | HIGH"
+  }},
+  "harms": [
+    {{
+      "harm_category": "One of {VALID_HARM_CATEGORIES}",
+      "harm_dimension": "SOVEREIGNTY | EMPLOYMENT",
+      "confirmation_status": "CONFIRMED | ALLEGED | SUSPECTED | UNKNOWN",
+      "predicates": [
+        {{"predicate_name": "e.g. HumanReviewAbsent", "assertion_status": "CONFIRMED | SUSPECTED"}}
+      ],
+      "levels": {{"Nature": 1-5, "Magnitude": 1-5, "Scope": 1-5, "Duration": 1-5, "Reversibility": 1-5}},
+      "rationale": "Brief justification for L1..L5"
+    }}
   ],
-  "levels": {{
-    "Nature": <int 1-5>,
-    "Magnitude": <int 1-5>,
-    "Scope": <int 1-5>,
-    "Duration": <int 1-5>,
-    "Reversibility": <int 1-5>
-  }}
+  "math_note": "1 sentence explaining how these 1-5 levels normalize to [0,1] for the q=2 Power Mean."
 }}
-Incident Report: "{report_text}"
+Constraint: AI_Only + Human_Only + Collaborative MUST equal 100.
 """
+        extracted = self.llm.call_json(system_prompt, f"Scenario:\n{scenario_text}", temperature=0.0)
 
-    raw_text, mode = generate_with_fallback(prompt, json_mode=True)
-    extracted = None
-
-    if raw_text:
-        try:
-            extracted = json.loads(raw_text)
-        except json.JSONDecodeError:
-            extracted = None
-
-    if not extracted:
-        # Safe deterministic fallback if all LLM models are unavailable
-        lower = report_text.lower()
-        is_alleged = any(w in lower for w in ["alleged", "claimed", "suspected", "reportedly"])
-        is_emp = any(w in lower for w in ["fired", "job", "wage", "worker", "terminated", "hiring", "applicant"])
-        extracted = {
-            "harm_category": "DISCRIMINATION" if "discriminat" in lower else ("EMPLOYMENT_TERMINATION" if is_emp else "PRIVACY_VIOLATION"),
-            "harm_dimension": "EMPLOYMENT" if is_emp else "SOVEREIGNTY",
-            "harm_confirmation_status": "ALLEGED" if is_alleged else "CONFIRMED",
-            "predicates": [
-                {"predicate_name": "AutomatedDecisionExecuted", "args": ["AI_System", "Affected_Person"], "assertion_status": "CONFIRMED"},
-                {"predicate_name": "AppealOpportunityDenied" if "appeal" in lower else "AdverseImpactObserved", "args": ["AI_System", "Affected_Person"], "assertion_status": "ALLEGED" if is_alleged else "CONFIRMED"},
-            ],
-            "levels": {"Nature": 4, "Magnitude": 4, "Scope": 3, "Duration": 3, "Reversibility": 4},
-        }
-        mode = "LOCAL_FALLBACK_MODE"
-
-    latency_ms = round((time.perf_counter() - t0) * 1000, 1)
-    return {"output": extracted, "latency_ms": latency_ms, "mode": mode}
-
-
-def agent_2_impact_analyst(extraction: Dict[str, Any], math_result: Dict[str, Any]) -> Dict[str, Any]:
-    """
-    AGENT 2 (LLM): Receives deterministic Python math output and translates
-    it into a concise, traceable institutional summary. NEVER calculates math itself.
-    """
-    t0 = time.perf_counter()
-
-    prompt = f"""
-You are Agent 2 (Impact Analyst) in AEGIS-HIA.
-Write a crisp 3-sentence institutional summary translating these deterministic Python outputs.
-Do NOT recalculate any numbers. State the exact severity score, confirmation status, and remind the reader this is a structured estimate.
-
-Extraction: {json.dumps(extraction)}
-Deterministic Math Output: {json.dumps(math_result)}
-"""
-
-    summary, mode = generate_with_fallback(prompt, json_mode=False)
-
-    if not summary:
-        sev = math_result["conditional_severity"]
-        eff = math_result["effective_weighted_severity"]
-        cat = extraction.get("harm_category", "UNKNOWN")
-        dim = extraction.get("harm_dimension", "UNKNOWN")
-        status = extraction.get("harm_confirmation_status", "UNKNOWN")
-        summary = (
-            f"Classified under {cat} ({dim} axis) with confirmation status '{status}'. "
-            f"The deterministic Power Mean (q=2) engine computed a conditional individual severity of {sev} "
-            f"and a confirmation-weighted effective severity of {eff}. "
-            f"This output is a traceable statistical estimate dependent on the AEGIS-HIA 5-dimension schema."
+        knobs = extracted["deployment_knobs"]
+        p_a = float(knobs.get("AI_Only_Work_Percentage", 60))
+        p_h = float(knobs.get("Human_Only_Work_Percentage", 20))
+        p_c = float(knobs.get("Collaborative_Work_Percentage", 20))
+        total = p_a + p_h + p_c or 100.0
+        knobs["AI_Only_Work_Percentage"] = round(p_a * 100.0 / total, 1)
+        knobs["Human_Only_Work_Percentage"] = round(p_h * 100.0 / total, 1)
+        knobs["Collaborative_Work_Percentage"] = round(
+            100.0 - knobs["AI_Only_Work_Percentage"] - knobs["Human_Only_Work_Percentage"], 1
         )
-        mode = "LOCAL_FALLBACK_MODE"
+        knobs["Actual_Replacement_Percentage"] = min(
+            float(knobs.get("Actual_Replacement_Percentage", p_a * 0.6)),
+            knobs["AI_Only_Work_Percentage"],
+        )
+        return extracted
 
-    latency_ms = round((time.perf_counter() - t0) * 1000, 1)
-    return {"summary": summary, "latency_ms": latency_ms, "mode": mode}
+    # =========================================================================
+    # AGENT 2: AEGIS-AUDITOR (Clinical Auditor & Mitigation Architect)
+    # =========================================================================
+    def run_auditor_mitigator(
+        self,
+        scenario_text: str,
+        extracted: Dict[str, Any],
+        baseline_math: Dict[str, Any],
+    ) -> Dict[str, Any]:
+        system_prompt = """
+You are AEGIS-AUDITOR (Agent 2 — Clinical Auditor & Mitigation Architect) in AEGIS-HIA (AgenticX 2.0).
+You receive the scenario, SENTINEL's extracted parameters, and the deterministic Python Math/ML baseline.
 
+DUTY A — MISMATCH AUDIT:
+Check if SENTINEL's rubric levels contradict the real-world severity (e.g., permanent harm given Reversibility=1, or no appeal given Reversibility=2).
+If a genuine mismatch exists, set "mismatch_flagged": true and provide "proposed_override_harms" + "mismatch_reason".
 
-def run_single_report_pipeline(report_text: str):
-    """
-    Generator yielding live step-by-step trace events for SSE streaming
-    into the animated pipeline UI & Developer's Dashboard.
-    """
-    # Stage 1: Agent 1 (Predicate Extractor)
-    yield {"stage": "AGENT_1", "status": "RUNNING", "message": "Agent 1 extracting predicates & 1–5 severity dimensions..."}
-    a1 = agent_1_predicate_extractor(report_text)
-    ext = a1["output"]
-    yield {"stage": "AGENT_1", "status": "DONE", "latency_ms": a1["latency_ms"], "mode": a1["mode"], "payload": ext}
+DUTY B — CONCRETE ENGINEERING MITIGATIONS (Never say "stop using AI"):
+Design 3 to 4 realistic, production-grade interventions (confidence-threshold routing, deterministic fallback, audit logs, human appeal portal) and map them into "mitigated_knobs".
 
-    # Stage 2: Deterministic Python Math Core
-    yield {"stage": "MATH_ENGINE", "status": "RUNNING", "message": "Python Math Core computing Power Mean (q=2) severity..."}
-    t_math = time.perf_counter()
-    lv = ext.get("levels", {})
-    ordered_levels = [lv.get(k) for k in ["Nature", "Magnitude", "Scope", "Duration", "Reversibility"]]
-    cond_sev = compute_individual_severity(ordered_levels)
-    conf_w = CONFIRMATION_WEIGHTS.get(ext.get("harm_confirmation_status"), 0.10)
-    eff_sev = round(cond_sev * conf_w, 6) if cond_sev is not None else None
-    math_res = {
-        "formula": "PowerMean(q=2.0)",
-        "weights": [0.2, 0.2, 0.2, 0.2, 0.2],
-        "conditional_severity": cond_sev,
-        "confirmation_weight": conf_w,
-        "effective_weighted_severity": eff_sev,
+Return strict JSON:
+{
+  "mismatch_flagged": true | false,
+  "mismatch_reason": "Clear explanation if true, else 'No semantic mismatch detected.'",
+  "proposed_override_harms": null | [ ...same schema as SENTINEL harms... ],
+  "mitigations": [
+    {
+      "stage": "Stage 1: ...",
+      "action": "Concrete engineering action",
+      "parameter_targeted": "e.g. Human_Oversight_Level, Fallback_Mechanism",
+      "expected_tradeoff": "Realistic cost/latency impact"
     }
-    math_ms = round((time.perf_counter() - t_math) * 1000, 2)
-    yield {"stage": "MATH_ENGINE", "status": "DONE", "latency_ms": math_ms, "payload": math_res}
-
-    # Stage 3: Agent 2 (Impact Analyst)
-    yield {"stage": "AGENT_2", "status": "RUNNING", "message": "Agent 2 translating deterministic numbers into institutional brief..."}
-    a2 = agent_2_impact_analyst(ext, math_res)
-    yield {"stage": "AGENT_2", "status": "DONE", "latency_ms": a2["latency_ms"], "mode": a2["mode"], "payload": {"summary": a2["summary"]}}
-
-    # Stage 4: Agent 3 (Pure Rule-Based Evaluator)
-    yield {"stage": "AGENT_3", "status": "RUNNING", "message": "Agent 3 running pure rule-based audit (0 LLM calls)..."}
-    t_eval = time.perf_counter()
-    audit = agent_3_rule_based_evaluator(
-        extraction_json=ext,
-        math_output={"metadata": {"weights": math_res["weights"]}, "dimensions": {"CHECK": {"mean_severity": cond_sev}}},
-    )
-    eval_ms = round((time.perf_counter() - t_eval) * 1000, 2)
-    yield {"stage": "AGENT_3", "status": "DONE", "latency_ms": eval_ms, "payload": audit}
-
-
-def agent_2_chat_advisor(user_message: str, context_stats: Dict[str, Any]) -> Dict[str, Any]:
-    """AGENT 2 (LLM Chat): Gives interactive policy/safeguard advice grounded in live deterministic stats."""
-    prompt = f"""
-You are Agent 2 (AI Policy & Impact Advisor) in the AEGIS-HIA framework.
-Answer the user's question concisely with actionable recommendations based ONLY on these deterministic numbers.
-Never invent new statistics. Remind them these are schema-dependent estimates.
-
-LIVE DETERMINISTIC CONTEXT:
-{json.dumps(context_stats, indent=2)}
-
-USER QUESTION:
-{user_message}
+  ],
+  "mitigated_knobs": { ...exact full copy of deployment_knobs with upgraded safeguards... }
+}
+Constraint: AI_Only + Human_Only + Collaborative MUST equal 100, and Actual_Replacement <= AI_Only.
 """
+        user_prompt = json.dumps(
+            {
+                "scenario_text": scenario_text,
+                "sentinel_extraction": extracted,
+                "baseline_math_output": baseline_math,
+            },
+            indent=2,
+        )
+        return self.llm.call_json(system_prompt, user_prompt, temperature=0.0)
 
-    reply, mode = generate_with_fallback(prompt, json_mode=False)
-    if reply:
-        return {"reply": reply, "mode": mode}
+    # =========================================================================
+    # AGENT 3: ARBITER (Conditional Verifier & HITL Appeal Gate)
+    # =========================================================================
+    def run_arbiter_appeal(
+        self,
+        scenario_text: str,
+        extracted: Dict[str, Any],
+        baseline_math: Dict[str, Any],
+        auditor_output: Dict[str, Any],
+    ) -> Dict[str, Any]:
+        proposed_harms = auditor_output.get("proposed_override_harms") or extracted["harms"]
+        for h in proposed_harms:
+            h["severity"] = self.engine.compute_power_mean_severity(h["levels"])
+        proposed_h_eff = self.engine.compute_noisy_or_harm(proposed_harms)
 
-    return {
-        "reply": (
-            "All live LLM endpoints are currently busy—responding from deterministic fallback. "
-            "Based on your current stats, enabling a FULL Human Appeal Mechanism reduces normalized Sovereignty burden "
-            "by ~94% (residual risk ratio 0.0567) while keeping independent benefit gains nearly unchanged (~28.8%)."
-        ),
-        "mode": "LOCAL_FALLBACK_MODE",
-    }
+        system_prompt = """
+You are ARBITER (Agent 3 — Independent Verifier & HITL Appeal Officer) in AEGIS-HIA (AgenticX 2.0).
+AEGIS-AUDITOR flagged a potential mismatch in SENTINEL's extraction. Audit the full chain and submit a concise, neutral APPEAL to the Human Statistician.
+NEVER silently overwrite numbers—present Original vs. Proposed H_eff and recommend APPROVE_OVERRIDE or REJECT_OVERRIDE.
+
+Return strict JSON:
+{
+  "appeal_required": true,
+  "recommendation": "APPROVE_OVERRIDE | REJECT_OVERRIDE",
+  "audit_findings": "2-3 sentences verifying whether the override is mathematically and contextually valid.",
+  "original_h_eff": float,
+  "proposed_h_eff": float,
+  "human_decision_prompt": "One clear question asking the Human Statistician to approve or reject."
+}
+"""
+        user_prompt = json.dumps(
+            {
+                "scenario_text": scenario_text,
+                "sentinel_harms": extracted["harms"],
+                "original_h_eff": baseline_math["rubric_h_eff"],
+                "auditor_mismatch_reason": auditor_output["mismatch_reason"],
+                "proposed_harms": proposed_harms,
+                "proposed_h_eff": proposed_h_eff,
+            },
+            indent=2,
+        )
+        appeal = self.llm.call_json(system_prompt, user_prompt, temperature=0.0)
+        appeal["original_h_eff"] = baseline_math["rubric_h_eff"]
+        appeal["proposed_h_eff"] = proposed_h_eff
+        appeal["proposed_override_harms"] = proposed_harms
+        return appeal
+
+    # =========================================================================
+    # AGENT 4: CHRONICLE (Statistician & Math Explainer)
+    # =========================================================================
+    def run_chronicle_explainer(
+        self,
+        scenario_title: str,
+        context_summary: str,
+        simulation_result: Dict[str, Any],
+        mitigations: List[Dict[str, Any]],
+        appeal_status: str = "NO_APPEAL_NEEDED",
+    ) -> Dict[str, Any]:
+        system_prompt = """
+You are CHRONICLE (Agent 4 — Statistician & Math Communicator) in AEGIS-HIA (AgenticX 2.0).
+You do ZERO math and NEVER modify numbers. Explain the verified Before vs. After telemetry clearly for researchers and hackathon judges.
+
+Return strict JSON:
+{
+  "executive_verdict": "1-2 punchy sentences summarizing the counterfactual result.",
+  "why_harm_changed": "Explain which governance knobs drove ΔH (Power Mean q=2 + Noisy-OR) and Escalation Probability.",
+  "benefit_tradeoff_analysis": "Explain ΔB and why Utility U = B^0.75 - γ·H^1.5 moved (concave benefit vs. convex harm penalty).",
+  "impact_takeaway": "1-2 sentences on real-world societal impact."
+}
+"""
+        user_prompt = json.dumps(
+            {
+                "scenario_title": scenario_title,
+                "context_summary": context_summary,
+                "appeal_status": appeal_status,
+                "mitigations": mitigations,
+                "verified_telemetry": simulation_result,
+            },
+            indent=2,
+        )
+        return self.llm.call_json(system_prompt, user_prompt, temperature=0.2)
+
+    def run_chronicle_chat(self, user_message: str, context_stats: Dict[str, Any]) -> Dict[str, Any]:
+        system_prompt = (
+            "You are CHRONICLE, the AI Policy & Math Advisor in AEGIS-HIA (AgenticX 2.0). "
+            "Answer concisely using ONLY the provided deterministic telemetry. Never invent statistics."
+        )
+        user_prompt = f"LIVE TELEMETRY:\n{json.dumps(context_stats, indent=2)}\n\nQUESTION:\n{user_message}"
+        reply = self.llm.call_text(system_prompt, user_prompt, temperature=0.2, json_mode=False)
+        return {"reply": reply, "mode": f"GROQ ({self.llm.active_model})"}
+
+    # =========================================================================
+    # FULL 4-AGENT PIPELINE RUNNER
+    # =========================================================================
+    def run_full_analysis(self, scenario_text: str) -> Dict[str, Any]:
+        extracted = self.run_sentinel_extractor(scenario_text)
+        base_knobs = extracted["deployment_knobs"]
+        base_harms = extracted["harms"]
+        ben_cat = extracted.get("benefit_category", "REDUCED_PROCESSING_TIME")
+
+        baseline_sim = self.engine.simulate_counterfactual(
+            baseline_knobs=base_knobs,
+            mitigated_knobs=base_knobs,
+            baseline_harms=base_harms,
+            benefit_category=ben_cat,
+        )["baseline"]
+
+        auditor = self.run_auditor_mitigator(scenario_text, extracted, baseline_sim)
+        mit_knobs = auditor["mitigated_knobs"]
+
+        appeal = None
+        if auditor.get("mismatch_flagged"):
+            appeal = self.run_arbiter_appeal(scenario_text, extracted, baseline_sim, auditor)
+
+        sim_result = self.engine.simulate_counterfactual(
+            baseline_knobs=base_knobs,
+            mitigated_knobs=mit_knobs,
+            baseline_harms=base_harms,
+            benefit_category=ben_cat,
+        )
+
+        appeal_status = "PENDING_HUMAN_APPROVAL" if appeal else "NO_APPEAL_NEEDED"
+        explanation = self.run_chronicle_explainer(
+            scenario_title=extracted.get("scenario_title", "AI Deployment Audit"),
+            context_summary=extracted.get("context_summary", ""),
+            simulation_result=sim_result,
+            mitigations=auditor.get("mitigations", []),
+            appeal_status=appeal_status,
+        )
+
+        return {
+            "agent_1_extraction": extracted,
+            "agent_2_audit_mitigation": auditor,
+            "agent_3_appeal": appeal,
+            "simulation": sim_result,
+            "agent_4_explanation": explanation,
+        }
