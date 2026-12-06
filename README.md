@@ -15,7 +15,7 @@
 
 | Component | Link |
 | --- | --- |
-| Interactive Frontend (AgenticX 2.0 Arena) | https://aegis-v2-proto.vercel.app/ |
+| Interactive Frontend (AgenticX 2.0 Arena) | https://aegis-one-alpha.vercel.app/ |
 | Backend API & Health Check | https://aegis-kxs4.onrender.com/api/health |
 | Repository | https://github.com/anzar-hue/AEGIS.git |
 
