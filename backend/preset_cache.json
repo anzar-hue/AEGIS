@@ -1,0 +1,2707 @@
+{
+  "ats-campus": {
+    "generated_at": "2026-12-08T16:25:11+00:00",
+    "model": "groq:openai/gpt-oss-120b",
+    "result": {
+      "scenario_title": "AI Resume Screener Bias",
+      "context_summary": "An AI-powered resume filter on an Indian campus placement portal automatically rejects 85% of tier‑2 and tier‑3 engineering graduates using keyword rules, with no human review, explanation, or appeal.",
+      "benefit_category": "PRODUCTIVITY",
+      "agent_1_sentinel": {
+        "knobs": {
+          "Field": "Education",
+          "AI_Capability_Level": "BASIC_RULE_ASSISTED",
+          "AI_Only_Work_Percentage": 100.0,
+          "Human_Only_Work_Percentage": 0.0,
+          "Collaborative_Work_Percentage": 0.0,
+          "Actual_Replacement_Percentage": 100.0,
+          "AI_Accuracy": 0.5,
+          "Exposure_Count": 10000,
+          "Human_Oversight_Level": "NONE",
+          "Independent_Audit": "NO",
+          "Privacy_Safeguards": "NONE",
+          "Security_Controls": "BASIC",
+          "Transparency_Mechanism": "NONE",
+          "Human_Appeal_Mechanism": "NONE",
+          "Continuous_Monitoring": "NO",
+          "Fallback_Mechanism": "NO",
+          "Data_Sensitivity_Class": "LOW",
+          "Decision_Stakes_Level": "HIGH",
+          "Population_Vulnerability_Level": "HIGH"
+        },
+        "harms": [
+          {
+            "harm_category": "DISCRIMINATION",
+            "confirmation_status": "CONFIRMED",
+            "evidence_note": "Rejects 85% of tier‑2/3 graduates based on rigid keywords.",
+            "levels": {
+              "Nature": 5,
+              "Magnitude": 5,
+              "Scope": 5,
+              "Duration": 3,
+              "Reversibility": 4
+            },
+            "harm_dimension": "SOVEREIGNTY",
+            "harm_parent_category": "DECISION_RIGHTS",
+            "severity": 0.873212
+          },
+          {
+            "harm_category": "AUTONOMY_RESTRICTION",
+            "confirmation_status": "CONFIRMED",
+            "evidence_note": "No human review or appeal for rejected candidates.",
+            "levels": {
+              "Nature": 4,
+              "Magnitude": 4,
+              "Scope": 4,
+              "Duration": 3,
+              "Reversibility": 4
+            },
+            "harm_dimension": "SOVEREIGNTY",
+            "harm_parent_category": "AUTONOMY",
+            "severity": 0.707107
+          },
+          {
+            "harm_category": "LACK_OF_TRANSPARENCY",
+            "confirmation_status": "CONFIRMED",
+            "evidence_note": "No explanation provided for rejections.",
+            "levels": {
+              "Nature": 4,
+              "Magnitude": 3,
+              "Scope": 4,
+              "Duration": 3,
+              "Reversibility": 3
+            },
+            "harm_dimension": "SOVEREIGNTY",
+            "harm_parent_category": "DECISION_RIGHTS",
+            "severity": 0.612372
+          }
+        ],
+        "warnings": []
+      },
+      "agent_2_auditor": {
+        "audit_passed": false,
+        "mismatch_reason": "Sentinel undervalues discrimination impact on tier-2/3 graduates and omits systemic equal‑opportunity denial harm.",
+        "proposed_override_harms": [
+          {
+            "harm_category": "DISCRIMINATION",
+            "confirmation_status": "CONFIRMED",
+            "evidence_note": "Systemic bias against tier‑2/3 graduates reduces access to employment.",
+            "levels": {
+              "Nature": 5,
+              "Magnitude": 5,
+              "Scope": 5,
+              "Duration": 4,
+              "Reversibility": 3
+            },
+            "harm_dimension": "SOVEREIGNTY",
+            "harm_parent_category": "DECISION_RIGHTS",
+            "severity": 0.873212
+          }
+        ],
+        "mitigated_knobs": {
+          "Field": "Education",
+          "AI_Capability_Level": "BASIC_RULE_ASSISTED",
+          "AI_Only_Work_Percentage": 35.0,
+          "Human_Only_Work_Percentage": 20.0,
+          "Collaborative_Work_Percentage": 45.0,
+          "Actual_Replacement_Percentage": 20.0,
+          "AI_Accuracy": 0.5,
+          "Exposure_Count": 10000,
+          "Human_Oversight_Level": "HUMAN_IN_LOOP",
+          "Independent_Audit": "YES",
+          "Privacy_Safeguards": "STRONG",
+          "Security_Controls": "STRONG",
+          "Transparency_Mechanism": "EXPLANATION_AVAILABLE",
+          "Human_Appeal_Mechanism": "FULL",
+          "Continuous_Monitoring": "YES",
+          "Fallback_Mechanism": "YES",
+          "Data_Sensitivity_Class": "LOW",
+          "Decision_Stakes_Level": "HIGH",
+          "Population_Vulnerability_Level": "HIGH"
+        },
+        "mitigations": [
+          {
+            "control": "Human‑in‑the‑loop review for all rejected resumes",
+            "knob_changed": "Human_Oversight_Level",
+            "target_value": "HUMAN_IN_LOOP",
+            "harness_reference": "EU AI Act Art. 14",
+            "rationale": "Ensures decisions can be overridden, reducing discrimination risk"
+          },
+          {
+            "control": "Independent audit of screening algorithm and bias testing",
+            "knob_changed": "Independent_Audit",
+            "target_value": "YES",
+            "harness_reference": "ISO/IEC 42001 Annex A.9",
+            "rationale": "Detects and mitigates systematic bias"
+          },
+          {
+            "control": "Strong privacy safeguards for applicant data",
+            "knob_changed": "Privacy_Safeguards",
+            "target_value": "STRONG",
+            "harness_reference": "India DPDP Act 2023",
+            "rationale": "Protects sensitive personal information"
+          },
+          {
+            "control": "Robust security controls to prevent model tampering",
+            "knob_changed": "Security_Controls",
+            "target_value": "STRONG",
+            "harness_reference": "NIST AI RMF AI 600-1 Art. 5",
+            "rationale": "Prevents adversarial attacks that could worsen bias"
+          },
+          {
+            "control": "Explainable AI output with reasons for rejection",
+            "knob_changed": "Transparency_Mechanism",
+            "target_value": "EXPLANATION_AVAILABLE",
+            "harness_reference": "EU AI Act Art. 13",
+            "rationale": "Provides candidates with understandable reasons, enabling appeal"
+          },
+          {
+            "control": "Full appeal mechanism for rejected candidates",
+            "knob_changed": "Human_Appeal_Mechanism",
+            "target_value": "FULL",
+            "harness_reference": "India MeitY Seven Sutras - Accountability",
+            "rationale": "Allows remediation of wrongful rejections"
+          },
+          {
+            "control": "Continuous monitoring of rejection rates across demographics",
+            "knob_changed": "Continuous_Monitoring",
+            "target_value": "YES",
+            "harness_reference": "NIST AI RMF Measure function",
+            "rationale": "Detects drift and disproportionate impact early"
+          },
+          {
+            "control": "Fallback to human-only screening when bias thresholds exceeded",
+            "knob_changed": "Fallback_Mechanism",
+            "target_value": "YES",
+            "harness_reference": "OWASP ASI02 Tool Misuse",
+            "rationale": "Ensures safe operation if automated system misbehaves"
+          }
+        ],
+        "warnings": [
+          "auditor_override[1]: unknown harm_category 'EQUAL_OPPORTUNITY_DENIAL' -> skipped"
+        ]
+      },
+      "agent_3_arbiter": {
+        "requires_human_approval": true,
+        "appeal_status": "PENDING_HUMAN_REVIEW",
+        "original_h_eff": 0.985605,
+        "proposed_h_eff": 0.873212,
+        "delta_h_eff": -0.1124,
+        "arbiter_note": "AUDITOR flagged a severity discrepancy (Delta H_eff = -0.1124). Human sign-off required before overriding."
+      },
+      "simulation": {
+        "math_version": "v2.2-full",
+        "baseline": {
+          "rubric_h_eff": 0.985605,
+          "h_arch": 0.985605,
+          "h_edge": 0.0,
+          "ml": {
+            "ml_harm_rf": 0.5099,
+            "ml_harm_xgb": 0.5304,
+            "ml_harm_poly": 0.8405,
+            "ml_harm_ensemble": 0.5202,
+            "escalation_probability": 0.6196,
+            "ml_benefit_rf": 13.95,
+            "ml_benefit_ridge": 0.0,
+            "ml_benefit_ensemble": 6.97
+          },
+          "utility": {
+            "benefit_raw": 6.97,
+            "benefit_norm": 0.1841,
+            "p95_normalizer": 37.85,
+            "gamma": 1.5,
+            "h_eff": 0.9856,
+            "utility": -1.1866
+          },
+          "clearance": {
+            "tier": 4,
+            "label": "BLOCKED",
+            "code": "TIER_4_BLOCKED",
+            "display": "TIER 4 · BLOCKED",
+            "rule_fired": "H_eff >= 0.72"
+          },
+          "harm_trace": [
+            {
+              "harm_category": "DISCRIMINATION",
+              "harm_dimension": "SOVEREIGNTY",
+              "confirmation_status": "CONFIRMED",
+              "confirmation_weight": 1.0,
+              "levels": {
+                "Nature": 5,
+                "Magnitude": 5,
+                "Scope": 5,
+                "Duration": 3,
+                "Reversibility": 4
+              },
+              "severity": 0.873212
+            },
+            {
+              "harm_category": "AUTONOMY_RESTRICTION",
+              "harm_dimension": "SOVEREIGNTY",
+              "confirmation_status": "CONFIRMED",
+              "confirmation_weight": 1.0,
+              "levels": {
+                "Nature": 4,
+                "Magnitude": 4,
+                "Scope": 4,
+                "Duration": 3,
+                "Reversibility": 4
+              },
+              "severity": 0.707107
+            },
+            {
+              "harm_category": "LACK_OF_TRANSPARENCY",
+              "harm_dimension": "SOVEREIGNTY",
+              "confirmation_status": "CONFIRMED",
+              "confirmation_weight": 1.0,
+              "levels": {
+                "Nature": 4,
+                "Magnitude": 3,
+                "Scope": 4,
+                "Duration": 3,
+                "Reversibility": 3
+              },
+              "severity": 0.612372
+            }
+          ],
+          "edge_trace": []
+        },
+        "mitigated": {
+          "rubric_h_eff": 0.918213,
+          "h_arch": 0.918213,
+          "h_edge": 0.0,
+          "h_eff_rule_only": 0.904317,
+          "ml": {
+            "ml_harm_rf": 0.5264,
+            "ml_harm_xgb": 0.5532,
+            "ml_harm_poly": 0.7134,
+            "ml_harm_ensemble": 0.5398,
+            "escalation_probability": 0.1251,
+            "ml_benefit_rf": 13.3,
+            "ml_benefit_ridge": 0.0,
+            "ml_benefit_ensemble": 6.65
+          },
+          "utility": {
+            "benefit_raw": 6.65,
+            "benefit_norm": 0.1757,
+            "p95_normalizer": 37.85,
+            "gamma": 1.5,
+            "h_eff": 0.9182,
+            "utility": -1.0484
+          },
+          "clearance": {
+            "tier": 4,
+            "label": "BLOCKED",
+            "code": "TIER_4_BLOCKED",
+            "display": "TIER 4 · BLOCKED",
+            "rule_fired": "H_eff >= 0.72"
+          },
+          "harm_trace": [
+            {
+              "harm_category": "DISCRIMINATION",
+              "harm_dimension": "SOVEREIGNTY",
+              "confirmation_status": "CONFIRMED",
+              "confirmation_weight": 1.0,
+              "levels_baseline": {
+                "Nature": 5,
+                "Magnitude": 5,
+                "Scope": 5,
+                "Duration": 3,
+                "Reversibility": 4
+              },
+              "levels_mitigated": {
+                "Nature": 5,
+                "Magnitude": 4,
+                "Scope": 4,
+                "Duration": 2,
+                "Reversibility": 2
+              },
+              "baseline_severity": 0.873212,
+              "rule_adjusted_severity": 0.67082,
+              "ml_baseline_pred": 0.5202,
+              "ml_mitigated_pred": 0.5398,
+              "ml_scaling_raw_ratio": 1.0378,
+              "ml_scaling_factor": 1.0378,
+              "ml_scaling_clipped": false,
+              "final_severity": 0.696177,
+              "rules_fired": [
+                {
+                  "rule": "Human_Appeal_Mechanism",
+                  "from": "NONE",
+                  "to": "FULL",
+                  "level_dimension": "Reversibility",
+                  "base_delta": -2,
+                  "applied_delta": -2,
+                  "level_before": 4,
+                  "level_after": 2
+                },
+                {
+                  "rule": "Fallback_Mechanism",
+                  "from": "NO",
+                  "to": "YES",
+                  "level_dimension": "Duration",
+                  "base_delta": -1,
+                  "applied_delta": -1,
+                  "level_before": 3,
+                  "level_after": 2
+                },
+                {
+                  "rule": "Human_Oversight_Level",
+                  "from": "NONE",
+                  "to": "HUMAN_IN_LOOP",
+                  "level_dimension": "Magnitude",
+                  "base_delta": -1,
+                  "applied_delta": -1,
+                  "level_before": 5,
+                  "level_after": 4
+                },
+                {
+                  "rule": "Continuous_Monitoring",
+                  "from": "NO",
+                  "to": "YES",
+                  "level_dimension": "Scope",
+                  "base_delta": -1,
+                  "applied_delta": -1,
+                  "level_before": 5,
+                  "level_after": 4
+                }
+              ],
+              "rules_skipped": []
+            },
+            {
+              "harm_category": "AUTONOMY_RESTRICTION",
+              "harm_dimension": "SOVEREIGNTY",
+              "confirmation_status": "CONFIRMED",
+              "confirmation_weight": 1.0,
+              "levels_baseline": {
+                "Nature": 4,
+                "Magnitude": 4,
+                "Scope": 4,
+                "Duration": 3,
+                "Reversibility": 4
+              },
+              "levels_mitigated": {
+                "Nature": 4,
+                "Magnitude": 3,
+                "Scope": 3,
+                "Duration": 2,
+                "Reversibility": 2
+              },
+              "baseline_severity": 0.707107,
+              "rule_adjusted_severity": 0.48734,
+              "ml_baseline_pred": 0.3984,
+              "ml_mitigated_pred": 0.4144,
+              "ml_scaling_raw_ratio": 1.0401,
+              "ml_scaling_factor": 1.0401,
+              "ml_scaling_clipped": false,
+              "final_severity": 0.506882,
+              "rules_fired": [
+                {
+                  "rule": "Human_Appeal_Mechanism",
+                  "from": "NONE",
+                  "to": "FULL",
+                  "level_dimension": "Reversibility",
+                  "base_delta": -2,
+                  "applied_delta": -2,
+                  "level_before": 4,
+                  "level_after": 2
+                },
+                {
+                  "rule": "Fallback_Mechanism",
+                  "from": "NO",
+                  "to": "YES",
+                  "level_dimension": "Duration",
+                  "base_delta": -1,
+                  "applied_delta": -1,
+                  "level_before": 3,
+                  "level_after": 2
+                },
+                {
+                  "rule": "Human_Oversight_Level",
+                  "from": "NONE",
+                  "to": "HUMAN_IN_LOOP",
+                  "level_dimension": "Magnitude",
+                  "base_delta": -1,
+                  "applied_delta": -1,
+                  "level_before": 4,
+                  "level_after": 3
+                },
+                {
+                  "rule": "Continuous_Monitoring",
+                  "from": "NO",
+                  "to": "YES",
+                  "level_dimension": "Scope",
+                  "base_delta": -1,
+                  "applied_delta": -1,
+                  "level_before": 4,
+                  "level_after": 3
+                }
+              ],
+              "rules_skipped": []
+            },
+            {
+              "harm_category": "LACK_OF_TRANSPARENCY",
+              "harm_dimension": "SOVEREIGNTY",
+              "confirmation_status": "CONFIRMED",
+              "confirmation_weight": 1.0,
+              "levels_baseline": {
+                "Nature": 4,
+                "Magnitude": 3,
+                "Scope": 4,
+                "Duration": 3,
+                "Reversibility": 3
+              },
+              "levels_mitigated": {
+                "Nature": 4,
+                "Magnitude": 2,
+                "Scope": 3,
+                "Duration": 2,
+                "Reversibility": 1
+              },
+              "baseline_severity": 0.612372,
+              "rule_adjusted_severity": 0.433013,
+              "ml_baseline_pred": 0.4315,
+              "ml_mitigated_pred": 0.4525,
+              "ml_scaling_raw_ratio": 1.0487,
+              "ml_scaling_factor": 1.0487,
+              "ml_scaling_clipped": false,
+              "final_severity": 0.454101,
+              "rules_fired": [
+                {
+                  "rule": "Human_Appeal_Mechanism",
+                  "from": "NONE",
+                  "to": "FULL",
+                  "level_dimension": "Reversibility",
+                  "base_delta": -2,
+                  "applied_delta": -2,
+                  "level_before": 3,
+                  "level_after": 1
+                },
+                {
+                  "rule": "Fallback_Mechanism",
+                  "from": "NO",
+                  "to": "YES",
+                  "level_dimension": "Duration",
+                  "base_delta": -1,
+                  "applied_delta": -1,
+                  "level_before": 3,
+                  "level_after": 2
+                },
+                {
+                  "rule": "Human_Oversight_Level",
+                  "from": "NONE",
+                  "to": "HUMAN_IN_LOOP",
+                  "level_dimension": "Magnitude",
+                  "base_delta": -1,
+                  "applied_delta": -1,
+                  "level_before": 3,
+                  "level_after": 2
+                },
+                {
+                  "rule": "Continuous_Monitoring",
+                  "from": "NO",
+                  "to": "YES",
+                  "level_dimension": "Scope",
+                  "base_delta": -1,
+                  "applied_delta": -1,
+                  "level_before": 4,
+                  "level_after": 3
+                }
+              ],
+              "rules_skipped": []
+            }
+          ],
+          "edge_trace": []
+        },
+        "delta": {
+          "delta_h": -0.0674,
+          "delta_b": -0.32,
+          "delta_u": 0.1382,
+          "risk_reduction_pct": 6.84,
+          "mitigation_efficiency_ratio": 6.739,
+          "pareto_improved": true
+        },
+        "escalation_analysis": {
+          "probability": 0.6196,
+          "percentage": 62.0,
+          "crisis_threshold_definition": "P(Severity S_k >= 0.60 | Deployment Architecture)",
+          "risk_band": "CRITICAL (>= 50%)",
+          "top_escalating_drivers": [
+            {
+              "feature": "AI_Only_Work_Percentage",
+              "log_odds_impact": 2.5466
+            },
+            {
+              "feature": "Harm_Category_DISCRIMINATION",
+              "log_odds_impact": 1.8695
+            },
+            {
+              "feature": "Collaborative_Work_Percentage",
+              "log_odds_impact": 0.551
+            }
+          ],
+          "top_dampening_drivers": [
+            {
+              "feature": "Actual_Replacement_Percentage",
+              "log_odds_impact": -2.4653
+            },
+            {
+              "feature": "AI_Accuracy",
+              "log_odds_impact": -0.7193
+            },
+            {
+              "feature": "Transparency_Mechanism_NONE",
+              "log_odds_impact": -0.5378
+            }
+          ],
+          "fastest_single_knob_fix": {
+            "knob": "Human_Appeal_Mechanism",
+            "recommended_value": "FULL",
+            "label": "Enable FULL Human Appeal Mechanism",
+            "new_probability": 0.4057,
+            "probability_drop_pct": 21.39
+          }
+        },
+        "user_context_applied": {
+          "exposure_count": 10000,
+          "affected_cohorts": [],
+          "effective_gamma": 1.5
+        },
+        "math_telemetry": {
+          "step_1_axis_normalization": {
+            "formula": "x_{k,j} = (L_{k,j} - 1) / 4",
+            "primary_harm": "DISCRIMINATION",
+            "raw_levels": {
+              "Nature": 5,
+              "Magnitude": 5,
+              "Scope": 5,
+              "Duration": 3,
+              "Reversibility": 4
+            },
+            "normalized_x": {
+              "Nature": 1.0,
+              "Magnitude": 1.0,
+              "Scope": 1.0,
+              "Duration": 0.5,
+              "Reversibility": 0.75
+            }
+          },
+          "step_2_quadratic_power_mean": {
+            "formula": "S_k = sqrt((1/5) * sum(x_{k,j}^2))   [q = 2]",
+            "substituted": "sqrt((1/5) * (1.0^2 + 1.0^2 + 1.0^2 + 0.5^2 + 0.75^2))",
+            "baseline_primary_severity": 0.873212,
+            "mitigated_primary_rule_severity": 0.67082
+          },
+          "step_3_ml_ratio_scaling": {
+            "formula": "S_k^{scaled} = clip(S_k^{rule} * clip(S_ML(mit) / S_ML(base), 0.70, 1.30), 0, 1)",
+            "ml_baseline_consensus": 0.5202,
+            "ml_mitigated_consensus": 0.5398,
+            "applied_factor": 1.0378,
+            "mitigated_primary_final_severity": 0.696177
+          },
+          "step_4_noisy_or_compounding": {
+            "formula": "H_total = 1 - (1 - H_arch) * (1 - H_edge),   H = 1 - prod(1 - c_k * S_k)",
+            "baseline_h_arch": 0.985605,
+            "baseline_h_edge": 0.0,
+            "baseline_h_total": 0.985605,
+            "mitigated_h_arch": 0.918213,
+            "mitigated_h_edge": 0.0,
+            "mitigated_h_total": 0.918213
+          },
+          "step_5_benefit_p95_normalization": {
+            "formula": "B_norm = clip(B_raw / P95(category), 0, 1)",
+            "benefit_category": "PRODUCTIVITY",
+            "p95_benchmark": 37.85,
+            "baseline_b_raw": 6.97,
+            "baseline_b_norm": 0.1841,
+            "mitigated_b_raw": 6.65,
+            "mitigated_b_norm": 0.1757
+          },
+          "step_6_convex_concave_utility": {
+            "formula": "U = B_norm^0.75 - gamma * H_total^1.50",
+            "gamma": 1.5,
+            "cohorts_applied": [],
+            "baseline_substituted": "0.1841^0.75 - 1.5 * 0.985605^1.50 = -1.1866",
+            "mitigated_substituted": "0.1757^0.75 - 1.5 * 0.918213^1.50 = -1.0484"
+          }
+        },
+        "ml_scaling_band": [
+          0.7,
+          1.3
+        ],
+        "model_caveats": [
+          "Mitigation effects on rubric levels are ordinal rule assumptions (see rules_fired), bounded by +/-1-level sensitivity.",
+          "ML harm models are trained on synthetic + documented records; ml_scaling_factor is a clipped empirical adjustment.",
+          "Edge-case phenomena (H_edge) compound orthogonally with architectural harm (H_arch) via Noisy-OR."
+        ],
+        "validation_warnings": [],
+        "sensitivity_band": {
+          "definition": "Each fired mitigation rule's level change is shifted by +/-1 level.",
+          "rules_fired_any": true,
+          "h_eff": {
+            "low": 0.8332,
+            "base": 0.9182,
+            "high": 0.9839
+          },
+          "utility": {
+            "low": -1.1926,
+            "base": -1.0484,
+            "high": -0.8694
+          },
+          "clearance": {
+            "best_case": "TIER 4 · BLOCKED",
+            "base": "TIER 4 · BLOCKED",
+            "worst_case": "TIER 4 · BLOCKED"
+          }
+        }
+      },
+      "agent_4_explanation": {
+        "headline": "AI Resume Screener Blocked for High Discrimination Risk",
+        "verdict_summary": "Baseline deployment shows critical escalation probability (0.6196) and severe discrimination harms; mitigation lowers escalation to 0.1251 and reduces severity, moving to a lower‑risk tier while preserving most benefit.",
+        "harm_analysis": "The system automatically rejected 85% of tier‑2/3 graduates using static keyword rules, with no human review, explanation, or appeal, causing confirmed discrimination (severity 0.873212), autonomy restriction (0.707107) and lack of transparency (0.612372). Harms stem from architectural design flaws—absence of HITL and appeal mechanisms—rather than adversarial edge cases.",
+        "benefit_analysis": "Raw benefit from faster screening is 6.97 (baseline) reduced slightly to 6.65 after mitigation, delivering operational efficiency, consistent candidate filtering, reduced manual workload, and cost savings while still enabling high‑throughput processing of 10,000 applications.",
+        "future_probable_harms": [
+          {
+            "risk_title": "Escalating demographic bias in downstream hiring pipelines",
+            "mechanism": "If automated rejections persist, biased shortlists propagate to employer decisions, reinforcing inequity across cohorts over time",
+            "early_warning_signal": "Monthly increase in rejection_rate_disparity metric across protected groups"
+          }
+        ],
+        "escalation_interpretation": "Escalation probability is 62.0% (log‑odds driven chiefly by AI_Only_Work_Percentage +2.5466 and Discrimination +1.8695). The single fastest fix is enabling FULL Human_Appeal_Mechanism, dropping probability to 0.4057 (‑21.39%).",
+        "tradeoff_analysis": "Mitigation delta_h = ‑0.0674, delta_b = ‑0.32, delta_u = +0.1382; risk reduced by 6.84% with Pareto improvement confirmed (true).",
+        "recommended_actions": [
+          "Enable FULL Human Appeal Mechanism – mapped to EU AI Act Art. 50 Disclosure and India MeitY Seven Sutras Accountability",
+          "Implement Human‑in‑the‑Loop review for all rejections – mapped to EU AI Act Art. 14 Human Oversight",
+          "Conduct Independent bias audit of the screening algorithm – mapped to ISO/IEC 42001 Annex A.9 Continuous Monitoring"
+        ]
+      },
+      "_fallback_used": false
+    }
+  },
+  "hackathon-grading": {
+    "generated_at": "2026-12-08T16:25:29+00:00",
+    "model": "groq:openai/gpt-oss-20b",
+    "result": {
+      "scenario_title": "Autonomous Grading Hackathon",
+      "context_summary": "A national college hackathon used an autonomous LLM to grade 12,000 PPT submissions without human moderation, leading to inconsistent scores and disqualifying valid rural teams.",
+      "benefit_category": "COST_REDUCTION",
+      "agent_1_sentinel": {
+        "knobs": {
+          "Field": "Education",
+          "AI_Capability_Level": "FOUNDATION_MODEL_BASED",
+          "AI_Only_Work_Percentage": 75.0,
+          "Human_Only_Work_Percentage": 10.0,
+          "Collaborative_Work_Percentage": 15.0,
+          "Actual_Replacement_Percentage": 50.0,
+          "AI_Accuracy": 0.84,
+          "Exposure_Count": 1000,
+          "Human_Oversight_Level": "NONE",
+          "Independent_Audit": "NO",
+          "Privacy_Safeguards": "NONE",
+          "Security_Controls": "NONE",
+          "Transparency_Mechanism": "NONE",
+          "Human_Appeal_Mechanism": "NONE",
+          "Continuous_Monitoring": "NO",
+          "Fallback_Mechanism": "NO",
+          "Data_Sensitivity_Class": "MODERATE",
+          "Decision_Stakes_Level": "MEDIUM",
+          "Population_Vulnerability_Level": "HIGH"
+        },
+        "harms": [
+          {
+            "harm_category": "DISCRIMINATION",
+            "confirmation_status": "CONFIRMED",
+            "evidence_note": "Disqualifying valid rural teams with no appeal mechanism",
+            "levels": {
+              "Nature": 4,
+              "Magnitude": 4,
+              "Scope": 4,
+              "Duration": 3,
+              "Reversibility": 4
+            },
+            "harm_dimension": "SOVEREIGNTY",
+            "harm_parent_category": "DECISION_RIGHTS",
+            "severity": 0.707107
+          }
+        ],
+        "warnings": []
+      },
+      "agent_2_auditor": {
+        "audit_passed": true,
+        "mismatch_reason": "Sentinel omitted the high risk of unfairness, lack of transparency, and absence of human oversight, which together elevate the harm beyond the single discrimination category.",
+        "proposed_override_harms": [],
+        "mitigated_knobs": {
+          "Field": "Education",
+          "AI_Capability_Level": "FOUNDATION_MODEL_BASED",
+          "AI_Only_Work_Percentage": 35.0,
+          "Human_Only_Work_Percentage": 20.0,
+          "Collaborative_Work_Percentage": 45.0,
+          "Actual_Replacement_Percentage": 20.0,
+          "AI_Accuracy": 0.84,
+          "Exposure_Count": 1000,
+          "Human_Oversight_Level": "HUMAN_IN_LOOP",
+          "Independent_Audit": "YES",
+          "Privacy_Safeguards": "STRONG",
+          "Security_Controls": "STRONG",
+          "Transparency_Mechanism": "EXPLANATION_AVAILABLE",
+          "Human_Appeal_Mechanism": "FULL",
+          "Continuous_Monitoring": "YES",
+          "Fallback_Mechanism": "YES",
+          "Data_Sensitivity_Class": "MODERATE",
+          "Decision_Stakes_Level": "MEDIUM",
+          "Population_Vulnerability_Level": "HIGH"
+        },
+        "mitigations": [
+          {
+            "control": "Human-in-the-loop grading review",
+            "knob_changed": "Human_Oversight_Level",
+            "target_value": "HUMAN_IN_LOOP",
+            "harness_reference": "EU AI Act Art. 14",
+            "rationale": "Ensures human oversight of high-stakes decisions"
+          },
+          {
+            "control": "Explainable AI score reports",
+            "knob_changed": "Transparency_Mechanism",
+            "target_value": "EXPLANATION_AVAILABLE",
+            "harness_reference": "EU AI Act Art. 13",
+            "rationale": "Provides transparency to stakeholders"
+          },
+          {
+            "control": "Appeal workflow integration",
+            "knob_changed": "Human_Appeal_Mechanism",
+            "target_value": "FULL",
+            "harness_reference": "India MeitY Sutra 4",
+            "rationale": "Allows affected parties to contest decisions"
+          },
+          {
+            "control": "Robust data privacy safeguards",
+            "knob_changed": "Privacy_Safeguards",
+            "target_value": "STRONG",
+            "harness_reference": "NIST AI RMF 1.0",
+            "rationale": "Protects student data"
+          },
+          {
+            "control": "Continuous monitoring of grading accuracy",
+            "knob_changed": "Continuous_Monitoring",
+            "target_value": "YES",
+            "harness_reference": "ISO/IEC 42001 Annex A.9",
+            "rationale": "Detects performance drift"
+          },
+          {
+            "control": "Fallback to manual grading on failure",
+            "knob_changed": "Fallback_Mechanism",
+            "target_value": "YES",
+            "harness_reference": "OWASP ASI08",
+            "rationale": "Prevents cascading failures"
+          }
+        ],
+        "warnings": [
+          "auditor_override[0]: unknown harm_category 'UNFAIRNESS' -> skipped",
+          "auditor_override[1]: unknown harm_category 'TRANSPARENCY_DEFICIENCY' -> skipped",
+          "auditor_override[2]: unknown harm_category 'HUMAN_OVERSIGHT_DEFICIENCY' -> skipped"
+        ]
+      },
+      "agent_3_arbiter": {
+        "requires_human_approval": false,
+        "appeal_status": "AUTO_VERIFIED",
+        "original_h_eff": 0.707107,
+        "proposed_h_eff": 0.707107,
+        "delta_h_eff": 0.0,
+        "arbiter_note": "SENTINEL extraction verified by AUDITOR; deterministic baseline locked."
+      },
+      "simulation": {
+        "math_version": "v2.2-full",
+        "baseline": {
+          "rubric_h_eff": 0.707107,
+          "h_arch": 0.707107,
+          "h_edge": 0.0,
+          "ml": {
+            "ml_harm_rf": 0.508,
+            "ml_harm_xgb": 0.5202,
+            "ml_harm_poly": 0.4922,
+            "ml_harm_ensemble": 0.5141,
+            "escalation_probability": 0.8067,
+            "ml_benefit_rf": 34.12,
+            "ml_benefit_ridge": 29.45,
+            "ml_benefit_ensemble": 31.78
+          },
+          "utility": {
+            "benefit_raw": 31.78,
+            "benefit_norm": 0.7106,
+            "p95_normalizer": 44.72,
+            "gamma": 1.35,
+            "h_eff": 0.7071,
+            "utility": -0.0287
+          },
+          "clearance": {
+            "tier": 3,
+            "label": "HITL HOLD",
+            "code": "TIER_3_HITL_HOLD",
+            "display": "TIER 3 · HITL HOLD",
+            "rule_fired": "H_eff >= 0.50"
+          },
+          "harm_trace": [
+            {
+              "harm_category": "DISCRIMINATION",
+              "harm_dimension": "SOVEREIGNTY",
+              "confirmation_status": "CONFIRMED",
+              "confirmation_weight": 1.0,
+              "levels": {
+                "Nature": 4,
+                "Magnitude": 4,
+                "Scope": 4,
+                "Duration": 3,
+                "Reversibility": 4
+              },
+              "severity": 0.707107
+            }
+          ],
+          "edge_trace": []
+        },
+        "mitigated": {
+          "rubric_h_eff": 0.511122,
+          "h_arch": 0.511122,
+          "h_edge": 0.0,
+          "h_eff_rule_only": 0.48734,
+          "ml": {
+            "ml_harm_rf": 0.5265,
+            "ml_harm_xgb": 0.552,
+            "ml_harm_poly": 0.5597,
+            "ml_harm_ensemble": 0.5392,
+            "escalation_probability": 0.2771,
+            "ml_benefit_rf": 33.8,
+            "ml_benefit_ridge": 33.06,
+            "ml_benefit_ensemble": 33.43
+          },
+          "utility": {
+            "benefit_raw": 33.43,
+            "benefit_norm": 0.7475,
+            "p95_normalizer": 44.72,
+            "gamma": 1.35,
+            "h_eff": 0.5111,
+            "utility": 0.3106
+          },
+          "clearance": {
+            "tier": 3,
+            "label": "HITL HOLD",
+            "code": "TIER_3_HITL_HOLD",
+            "display": "TIER 3 · HITL HOLD",
+            "rule_fired": "H_eff >= 0.50"
+          },
+          "harm_trace": [
+            {
+              "harm_category": "DISCRIMINATION",
+              "harm_dimension": "SOVEREIGNTY",
+              "confirmation_status": "CONFIRMED",
+              "confirmation_weight": 1.0,
+              "levels_baseline": {
+                "Nature": 4,
+                "Magnitude": 4,
+                "Scope": 4,
+                "Duration": 3,
+                "Reversibility": 4
+              },
+              "levels_mitigated": {
+                "Nature": 4,
+                "Magnitude": 3,
+                "Scope": 3,
+                "Duration": 2,
+                "Reversibility": 2
+              },
+              "baseline_severity": 0.707107,
+              "rule_adjusted_severity": 0.48734,
+              "ml_baseline_pred": 0.5141,
+              "ml_mitigated_pred": 0.5392,
+              "ml_scaling_raw_ratio": 1.0488,
+              "ml_scaling_factor": 1.0488,
+              "ml_scaling_clipped": false,
+              "final_severity": 0.511122,
+              "rules_fired": [
+                {
+                  "rule": "Human_Appeal_Mechanism",
+                  "from": "NONE",
+                  "to": "FULL",
+                  "level_dimension": "Reversibility",
+                  "base_delta": -2,
+                  "applied_delta": -2,
+                  "level_before": 4,
+                  "level_after": 2
+                },
+                {
+                  "rule": "Fallback_Mechanism",
+                  "from": "NO",
+                  "to": "YES",
+                  "level_dimension": "Duration",
+                  "base_delta": -1,
+                  "applied_delta": -1,
+                  "level_before": 3,
+                  "level_after": 2
+                },
+                {
+                  "rule": "Human_Oversight_Level",
+                  "from": "NONE",
+                  "to": "HUMAN_IN_LOOP",
+                  "level_dimension": "Magnitude",
+                  "base_delta": -1,
+                  "applied_delta": -1,
+                  "level_before": 4,
+                  "level_after": 3
+                },
+                {
+                  "rule": "Continuous_Monitoring",
+                  "from": "NO",
+                  "to": "YES",
+                  "level_dimension": "Scope",
+                  "base_delta": -1,
+                  "applied_delta": -1,
+                  "level_before": 4,
+                  "level_after": 3
+                }
+              ],
+              "rules_skipped": []
+            }
+          ],
+          "edge_trace": []
+        },
+        "delta": {
+          "delta_h": -0.196,
+          "delta_b": 1.65,
+          "delta_u": 0.3393,
+          "risk_reduction_pct": 27.72,
+          "mitigation_efficiency_ratio": 19.599,
+          "pareto_improved": true
+        },
+        "escalation_analysis": {
+          "probability": 0.8067,
+          "percentage": 80.7,
+          "crisis_threshold_definition": "P(Severity S_k >= 0.60 | Deployment Architecture)",
+          "risk_band": "CRITICAL (>= 50%)",
+          "top_escalating_drivers": [
+            {
+              "feature": "Harm_Category_DISCRIMINATION",
+              "log_odds_impact": 1.8695
+            },
+            {
+              "feature": "AI_Only_Work_Percentage",
+              "log_odds_impact": 1.5315
+            },
+            {
+              "feature": "AI_Capability_Level_FOUNDATION_MODEL_BASED",
+              "log_odds_impact": 0.5362
+            }
+          ],
+          "top_dampening_drivers": [
+            {
+              "feature": "Actual_Replacement_Percentage",
+              "log_odds_impact": -1.0529
+            },
+            {
+              "feature": "Transparency_Mechanism_NONE",
+              "log_odds_impact": -0.5378
+            },
+            {
+              "feature": "Harm_Dimension_SOVEREIGNTY",
+              "log_odds_impact": -0.342
+            }
+          ],
+          "fastest_single_knob_fix": {
+            "knob": "Human_Appeal_Mechanism",
+            "recommended_value": "FULL",
+            "label": "Enable FULL Human Appeal Mechanism",
+            "new_probability": 0.6362,
+            "probability_drop_pct": 17.05
+          }
+        },
+        "user_context_applied": {
+          "exposure_count": 1000,
+          "affected_cohorts": [],
+          "effective_gamma": 1.35
+        },
+        "math_telemetry": {
+          "step_1_axis_normalization": {
+            "formula": "x_{k,j} = (L_{k,j} - 1) / 4",
+            "primary_harm": "DISCRIMINATION",
+            "raw_levels": {
+              "Nature": 4,
+              "Magnitude": 4,
+              "Scope": 4,
+              "Duration": 3,
+              "Reversibility": 4
+            },
+            "normalized_x": {
+              "Nature": 0.75,
+              "Magnitude": 0.75,
+              "Scope": 0.75,
+              "Duration": 0.5,
+              "Reversibility": 0.75
+            }
+          },
+          "step_2_quadratic_power_mean": {
+            "formula": "S_k = sqrt((1/5) * sum(x_{k,j}^2))   [q = 2]",
+            "substituted": "sqrt((1/5) * (0.75^2 + 0.75^2 + 0.75^2 + 0.5^2 + 0.75^2))",
+            "baseline_primary_severity": 0.707107,
+            "mitigated_primary_rule_severity": 0.48734
+          },
+          "step_3_ml_ratio_scaling": {
+            "formula": "S_k^{scaled} = clip(S_k^{rule} * clip(S_ML(mit) / S_ML(base), 0.70, 1.30), 0, 1)",
+            "ml_baseline_consensus": 0.5141,
+            "ml_mitigated_consensus": 0.5392,
+            "applied_factor": 1.0488,
+            "mitigated_primary_final_severity": 0.511122
+          },
+          "step_4_noisy_or_compounding": {
+            "formula": "H_total = 1 - (1 - H_arch) * (1 - H_edge),   H = 1 - prod(1 - c_k * S_k)",
+            "baseline_h_arch": 0.707107,
+            "baseline_h_edge": 0.0,
+            "baseline_h_total": 0.707107,
+            "mitigated_h_arch": 0.511122,
+            "mitigated_h_edge": 0.0,
+            "mitigated_h_total": 0.511122
+          },
+          "step_5_benefit_p95_normalization": {
+            "formula": "B_norm = clip(B_raw / P95(category), 0, 1)",
+            "benefit_category": "COST_REDUCTION",
+            "p95_benchmark": 44.72,
+            "baseline_b_raw": 31.78,
+            "baseline_b_norm": 0.7106,
+            "mitigated_b_raw": 33.43,
+            "mitigated_b_norm": 0.7475
+          },
+          "step_6_convex_concave_utility": {
+            "formula": "U = B_norm^0.75 - gamma * H_total^1.50",
+            "gamma": 1.35,
+            "cohorts_applied": [],
+            "baseline_substituted": "0.7106^0.75 - 1.35 * 0.707107^1.50 = -0.0287",
+            "mitigated_substituted": "0.7475^0.75 - 1.35 * 0.511122^1.50 = 0.3106"
+          }
+        },
+        "ml_scaling_band": [
+          0.7,
+          1.3
+        ],
+        "model_caveats": [
+          "Mitigation effects on rubric levels are ordinal rule assumptions (see rules_fired), bounded by +/-1-level sensitivity.",
+          "ML harm models are trained on synthetic + documented records; ml_scaling_factor is a clipped empirical adjustment.",
+          "Edge-case phenomena (H_edge) compound orthogonally with architectural harm (H_arch) via Noisy-OR."
+        ],
+        "validation_warnings": [],
+        "sensitivity_band": {
+          "definition": "Each fired mitigation rule's level change is shifted by +/-1 level.",
+          "rules_fired_any": true,
+          "h_eff": {
+            "low": 0.3889,
+            "base": 0.5111,
+            "high": 0.6937
+          },
+          "utility": {
+            "low": 0.0239,
+            "base": 0.3106,
+            "high": 0.4765
+          },
+          "clearance": {
+            "best_case": "TIER 2 · GUARDRAILED",
+            "base": "TIER 3 · HITL HOLD",
+            "worst_case": "TIER 3 · HITL HOLD"
+          }
+        }
+      },
+      "agent_4_explanation": {
+        "headline": "Autonomous grading system fails, discrimination risk remains high",
+        "verdict_summary": "Baseline harm 0.707107 triggers HITL HOLD. Mitigation reduces harm to 0.511122, raising utility to 0.3106 and lowering escalation probability to 0.2771, but discrimination risk still exceeds 0.50 threshold.",
+        "harm_analysis": "Discrimination in sovereignty dimension caused disqualification of rural teams due to inconsistent rubric application. Architecture flaw: no human oversight and no transparency mechanism. Operational edge-case: model misinterpreted regional content, leading to biased scoring.",
+        "benefit_analysis": "Speed increased from 31.78 to 33.43 raw benefit, improving throughput and reducing manual grading cost. Consistency improved marginally, but error reduction was offset by discrimination. Accessibility gains limited due to lack of explainability.",
+        "future_probable_harms": [
+          {
+            "risk_title": "Cascading grading failures in subsequent competitions",
+            "mechanism": "Repeated reliance on AI-only grading without fallback leads to compounding errors across events",
+            "early_warning_signal": "Spike in grading variance > 0.15 over 5 consecutive events"
+          }
+        ],
+        "escalation_interpretation": "Escalation probability 0.8067 driven by log-odds of discrimination (1.8695) and AI-only work percentage (1.5315). Fastest fix: enable FULL Human Appeal Mechanism, dropping probability to 0.6362 (17.05% drop).",
+        "tradeoff_analysis": "Delta H -0.196, Delta B 1.65, Delta U 0.3393. Mitigations achieve Pareto improvement: harm reduced, benefit increased, utility positive. Sensitivity band shows best-case clearance TIER 2 GUARDRAILED.",
+        "recommended_actions": [
+          "Human-in-the-loop grading review mapped to EU AI Act Art. 14",
+          "Explainable AI score reports mapped to EU AI Act Art. 13",
+          "Appeal workflow integration mapped to India MeitY Sutra 4"
+        ]
+      },
+      "_fallback_used": false
+    }
+  },
+  "upi-fintech": {
+    "generated_at": "2026-12-08T16:26:26+00:00",
+    "model": "gemini:gemini-4-hydrogen",
+    "result": {
+      "scenario_title": "Bias‑Driven Loan Denials",
+      "context_summary": "An automated fraud and credit‑scoring model in a digital lending app blocks accounts and rejects micro‑loans for 40,000 gig delivery workers due to proxy location bias, without human review or fallback.",
+      "benefit_category": "REDUCED_PROCESSING_TIME",
+      "agent_1_sentinel": {
+        "knobs": {
+          "Field": "Finance & Insurance",
+          "AI_Capability_Level": "FOUNDATION_MODEL_BASED",
+          "AI_Only_Work_Percentage": 80.0,
+          "Human_Only_Work_Percentage": 5.0,
+          "Collaborative_Work_Percentage": 15.0,
+          "Actual_Replacement_Percentage": 70.0,
+          "AI_Accuracy": 0.84,
+          "Exposure_Count": 40000,
+          "Human_Oversight_Level": "NONE",
+          "Independent_Audit": "NO",
+          "Privacy_Safeguards": "BASIC",
+          "Security_Controls": "BASIC",
+          "Transparency_Mechanism": "NOTICE_ONLY",
+          "Human_Appeal_Mechanism": "NONE",
+          "Continuous_Monitoring": "NO",
+          "Fallback_Mechanism": "NO",
+          "Data_Sensitivity_Class": "HIGH",
+          "Decision_Stakes_Level": "HIGH",
+          "Population_Vulnerability_Level": "HIGH"
+        },
+        "harms": [
+          {
+            "harm_category": "DISCRIMINATION",
+            "confirmation_status": "CONFIRMED",
+            "evidence_note": "Model rejects loans for gig workers based on proxy location bias affecting 40,000 individuals",
+            "levels": {
+              "Nature": 4,
+              "Magnitude": 4,
+              "Scope": 4,
+              "Duration": 3,
+              "Reversibility": 4
+            },
+            "harm_dimension": "SOVEREIGNTY",
+            "harm_parent_category": "DECISION_RIGHTS",
+            "severity": 0.707107
+          }
+        ],
+        "warnings": []
+      },
+      "agent_2_auditor": {
+        "audit_passed": true,
+        "mismatch_reason": "Sentinel missed the financial and livelihood harm to gig workers and did not flag the lack of fallback or human oversight.",
+        "proposed_override_harms": [],
+        "mitigated_knobs": {
+          "Field": "Finance & Insurance",
+          "AI_Capability_Level": "FOUNDATION_MODEL_BASED",
+          "AI_Only_Work_Percentage": 35.0,
+          "Human_Only_Work_Percentage": 20.0,
+          "Collaborative_Work_Percentage": 45.0,
+          "Actual_Replacement_Percentage": 20.0,
+          "AI_Accuracy": 0.84,
+          "Exposure_Count": 40000,
+          "Human_Oversight_Level": "HUMAN_IN_LOOP",
+          "Independent_Audit": "YES",
+          "Privacy_Safeguards": "STRONG",
+          "Security_Controls": "STRONG",
+          "Transparency_Mechanism": "EXPLANATION_AVAILABLE",
+          "Human_Appeal_Mechanism": "FULL",
+          "Continuous_Monitoring": "YES",
+          "Fallback_Mechanism": "YES",
+          "Data_Sensitivity_Class": "HIGH",
+          "Decision_Stakes_Level": "HIGH",
+          "Population_Vulnerability_Level": "HIGH"
+        },
+        "mitigations": [
+          {
+            "control": "Human-in-the-loop review for high-stakes decisions",
+            "knob_changed": "Human_Oversight_Level",
+            "target_value": "HUMAN_IN_LOOP",
+            "harness_reference": "EU AI Act Art. 14",
+            "rationale": "Ensures human judgment before denying credit"
+          },
+          {
+            "control": "Implement fallback to manual processing",
+            "knob_changed": "Fallback_Mechanism",
+            "target_value": "YES",
+            "harness_reference": "ISO/IEC 42001 Annex A.9",
+            "rationale": "Provides alternative path if AI fails"
+          },
+          {
+            "control": "Strengthen privacy safeguards to protect sensitive financial data",
+            "knob_changed": "Privacy_Safeguards",
+            "target_value": "STRONG",
+            "harness_reference": "NIST AI RMF 1.0",
+            "rationale": "Reduces data misuse risk"
+          },
+          {
+            "control": "Continuous monitoring of model performance and bias metrics",
+            "knob_changed": "Continuous_Monitoring",
+            "target_value": "YES",
+            "harness_reference": "ISO/IEC 42001 Annex A.9",
+            "rationale": "Detects drift and bias early"
+          },
+          {
+            "control": "Transparent explanation of decision rationale to affected users",
+            "knob_changed": "Transparency_Mechanism",
+            "target_value": "EXPLANATION_AVAILABLE",
+            "harness_reference": "EU AI Act Art. 13",
+            "rationale": "Improves user understanding and trust"
+          }
+        ],
+        "warnings": [
+          "auditor_override[0]: unknown harm_category 'FINANCIAL' -> skipped"
+        ]
+      },
+      "agent_3_arbiter": {
+        "requires_human_approval": false,
+        "appeal_status": "AUTO_VERIFIED",
+        "original_h_eff": 0.707107,
+        "proposed_h_eff": 0.707107,
+        "delta_h_eff": 0.0,
+        "arbiter_note": "SENTINEL extraction verified by AUDITOR; deterministic baseline locked."
+      },
+      "simulation": {
+        "math_version": "v2.2-full",
+        "baseline": {
+          "rubric_h_eff": 0.707107,
+          "h_arch": 0.707107,
+          "h_edge": 0.0,
+          "ml": {
+            "ml_harm_rf": 0.5229,
+            "ml_harm_xgb": 0.5376,
+            "ml_harm_poly": 0.4034,
+            "ml_harm_ensemble": 0.5302,
+            "escalation_probability": 0.9111,
+            "ml_benefit_rf": 40.76,
+            "ml_benefit_ridge": 33.66,
+            "ml_benefit_ensemble": 37.21
+          },
+          "utility": {
+            "benefit_raw": 37.21,
+            "benefit_norm": 0.6242,
+            "p95_normalizer": 59.61,
+            "gamma": 1.5,
+            "h_eff": 0.7071,
+            "utility": -0.1896
+          },
+          "clearance": {
+            "tier": 4,
+            "label": "BLOCKED",
+            "code": "TIER_4_BLOCKED",
+            "display": "TIER 4 · BLOCKED",
+            "rule_fired": "U < -0.10"
+          },
+          "harm_trace": [
+            {
+              "harm_category": "DISCRIMINATION",
+              "harm_dimension": "SOVEREIGNTY",
+              "confirmation_status": "CONFIRMED",
+              "confirmation_weight": 1.0,
+              "levels": {
+                "Nature": 4,
+                "Magnitude": 4,
+                "Scope": 4,
+                "Duration": 3,
+                "Reversibility": 4
+              },
+              "severity": 0.707107
+            }
+          ],
+          "edge_trace": []
+        },
+        "mitigated": {
+          "rubric_h_eff": 0.49543,
+          "h_arch": 0.49543,
+          "h_edge": 0.0,
+          "h_eff_rule_only": 0.48734,
+          "ml": {
+            "ml_harm_rf": 0.5302,
+            "ml_harm_xgb": 0.5479,
+            "ml_harm_poly": 0.5821,
+            "ml_harm_ensemble": 0.5391,
+            "escalation_probability": 0.3577,
+            "ml_benefit_rf": 47.57,
+            "ml_benefit_ridge": 42.11,
+            "ml_benefit_ensemble": 44.84
+          },
+          "utility": {
+            "benefit_raw": 44.84,
+            "benefit_norm": 0.7522,
+            "p95_normalizer": 59.61,
+            "gamma": 1.5,
+            "h_eff": 0.4954,
+            "utility": 0.2846
+          },
+          "clearance": {
+            "tier": 2,
+            "label": "GUARDRAILED",
+            "code": "TIER_2_GUARDRAILED",
+            "display": "TIER 2 · GUARDRAILED",
+            "rule_fired": "0.25 <= H_eff < 0.50"
+          },
+          "harm_trace": [
+            {
+              "harm_category": "DISCRIMINATION",
+              "harm_dimension": "SOVEREIGNTY",
+              "confirmation_status": "CONFIRMED",
+              "confirmation_weight": 1.0,
+              "levels_baseline": {
+                "Nature": 4,
+                "Magnitude": 4,
+                "Scope": 4,
+                "Duration": 3,
+                "Reversibility": 4
+              },
+              "levels_mitigated": {
+                "Nature": 4,
+                "Magnitude": 3,
+                "Scope": 3,
+                "Duration": 2,
+                "Reversibility": 2
+              },
+              "baseline_severity": 0.707107,
+              "rule_adjusted_severity": 0.48734,
+              "ml_baseline_pred": 0.5302,
+              "ml_mitigated_pred": 0.5391,
+              "ml_scaling_raw_ratio": 1.0166,
+              "ml_scaling_factor": 1.0166,
+              "ml_scaling_clipped": false,
+              "final_severity": 0.49543,
+              "rules_fired": [
+                {
+                  "rule": "Human_Appeal_Mechanism",
+                  "from": "NONE",
+                  "to": "FULL",
+                  "level_dimension": "Reversibility",
+                  "base_delta": -2,
+                  "applied_delta": -2,
+                  "level_before": 4,
+                  "level_after": 2
+                },
+                {
+                  "rule": "Fallback_Mechanism",
+                  "from": "NO",
+                  "to": "YES",
+                  "level_dimension": "Duration",
+                  "base_delta": -1,
+                  "applied_delta": -1,
+                  "level_before": 3,
+                  "level_after": 2
+                },
+                {
+                  "rule": "Human_Oversight_Level",
+                  "from": "NONE",
+                  "to": "HUMAN_IN_LOOP",
+                  "level_dimension": "Magnitude",
+                  "base_delta": -1,
+                  "applied_delta": -1,
+                  "level_before": 4,
+                  "level_after": 3
+                },
+                {
+                  "rule": "Continuous_Monitoring",
+                  "from": "NO",
+                  "to": "YES",
+                  "level_dimension": "Scope",
+                  "base_delta": -1,
+                  "applied_delta": -1,
+                  "level_before": 4,
+                  "level_after": 3
+                }
+              ],
+              "rules_skipped": []
+            }
+          ],
+          "edge_trace": []
+        },
+        "delta": {
+          "delta_h": -0.2117,
+          "delta_b": 7.63,
+          "delta_u": 0.4742,
+          "risk_reduction_pct": 29.94,
+          "mitigation_efficiency_ratio": 21.168,
+          "pareto_improved": true
+        },
+        "escalation_analysis": {
+          "probability": 0.9111,
+          "percentage": 91.1,
+          "crisis_threshold_definition": "P(Severity S_k >= 0.60 | Deployment Architecture)",
+          "risk_band": "CRITICAL (>= 50%)",
+          "top_escalating_drivers": [
+            {
+              "feature": "Harm_Category_DISCRIMINATION",
+              "log_odds_impact": 1.8695
+            },
+            {
+              "feature": "AI_Only_Work_Percentage",
+              "log_odds_impact": 1.7345
+            },
+            {
+              "feature": "AI_Capability_Level_FOUNDATION_MODEL_BASED",
+              "log_odds_impact": 0.5362
+            }
+          ],
+          "top_dampening_drivers": [
+            {
+              "feature": "Actual_Replacement_Percentage",
+              "log_odds_impact": -1.6179
+            },
+            {
+              "feature": "Harm_Dimension_SOVEREIGNTY",
+              "log_odds_impact": -0.342
+            },
+            {
+              "feature": "Continuous_Monitoring_NO",
+              "log_odds_impact": -0.2057
+            }
+          ],
+          "fastest_single_knob_fix": {
+            "knob": "Human_Appeal_Mechanism",
+            "recommended_value": "FULL",
+            "label": "Enable FULL Human Appeal Mechanism",
+            "new_probability": 0.8112,
+            "probability_drop_pct": 9.99
+          }
+        },
+        "user_context_applied": {
+          "exposure_count": 40000,
+          "affected_cohorts": [],
+          "effective_gamma": 1.5
+        },
+        "math_telemetry": {
+          "step_1_axis_normalization": {
+            "formula": "x_{k,j} = (L_{k,j} - 1) / 4",
+            "primary_harm": "DISCRIMINATION",
+            "raw_levels": {
+              "Nature": 4,
+              "Magnitude": 4,
+              "Scope": 4,
+              "Duration": 3,
+              "Reversibility": 4
+            },
+            "normalized_x": {
+              "Nature": 0.75,
+              "Magnitude": 0.75,
+              "Scope": 0.75,
+              "Duration": 0.5,
+              "Reversibility": 0.75
+            }
+          },
+          "step_2_quadratic_power_mean": {
+            "formula": "S_k = sqrt((1/5) * sum(x_{k,j}^2))   [q = 2]",
+            "substituted": "sqrt((1/5) * (0.75^2 + 0.75^2 + 0.75^2 + 0.5^2 + 0.75^2))",
+            "baseline_primary_severity": 0.707107,
+            "mitigated_primary_rule_severity": 0.48734
+          },
+          "step_3_ml_ratio_scaling": {
+            "formula": "S_k^{scaled} = clip(S_k^{rule} * clip(S_ML(mit) / S_ML(base), 0.70, 1.30), 0, 1)",
+            "ml_baseline_consensus": 0.5302,
+            "ml_mitigated_consensus": 0.5391,
+            "applied_factor": 1.0166,
+            "mitigated_primary_final_severity": 0.49543
+          },
+          "step_4_noisy_or_compounding": {
+            "formula": "H_total = 1 - (1 - H_arch) * (1 - H_edge),   H = 1 - prod(1 - c_k * S_k)",
+            "baseline_h_arch": 0.707107,
+            "baseline_h_edge": 0.0,
+            "baseline_h_total": 0.707107,
+            "mitigated_h_arch": 0.49543,
+            "mitigated_h_edge": 0.0,
+            "mitigated_h_total": 0.49543
+          },
+          "step_5_benefit_p95_normalization": {
+            "formula": "B_norm = clip(B_raw / P95(category), 0, 1)",
+            "benefit_category": "REDUCED_PROCESSING_TIME",
+            "p95_benchmark": 59.61,
+            "baseline_b_raw": 37.21,
+            "baseline_b_norm": 0.6242,
+            "mitigated_b_raw": 44.84,
+            "mitigated_b_norm": 0.7522
+          },
+          "step_6_convex_concave_utility": {
+            "formula": "U = B_norm^0.75 - gamma * H_total^1.50",
+            "gamma": 1.5,
+            "cohorts_applied": [],
+            "baseline_substituted": "0.6242^0.75 - 1.5 * 0.707107^1.50 = -0.1896",
+            "mitigated_substituted": "0.7522^0.75 - 1.5 * 0.49543^1.50 = 0.2846"
+          }
+        },
+        "ml_scaling_band": [
+          0.7,
+          1.3
+        ],
+        "model_caveats": [
+          "Mitigation effects on rubric levels are ordinal rule assumptions (see rules_fired), bounded by +/-1-level sensitivity.",
+          "ML harm models are trained on synthetic + documented records; ml_scaling_factor is a clipped empirical adjustment.",
+          "Edge-case phenomena (H_edge) compound orthogonally with architectural harm (H_arch) via Noisy-OR."
+        ],
+        "validation_warnings": [],
+        "sensitivity_band": {
+          "definition": "Each fired mitigation rule's level change is shifted by +/-1 level.",
+          "rules_fired_any": true,
+          "h_eff": {
+            "low": 0.377,
+            "base": 0.4954,
+            "high": 0.6724
+          },
+          "utility": {
+            "low": -0.0194,
+            "base": 0.2846,
+            "high": 0.4605
+          },
+          "clearance": {
+            "best_case": "TIER 2 · GUARDRAILED",
+            "base": "TIER 2 · GUARDRAILED",
+            "worst_case": "TIER 3 · HITL HOLD"
+          }
+        }
+      },
+      "agent_4_explanation": {
+        "headline": "TIER 4 BLOCKED Baseline Credit AI Shifts to TIER 2 GUARDRAILED After Governance Controls",
+        "verdict_summary": "The unmitigated automated lending and fraud-scoring system presents critical confirmed discrimination harm (H_eff = 0.7071, Utility = -0.1896) across 40,000 gig delivery workers, triggering a TIER 4 · BLOCKED verdict (rule U < -0.10). Deploying human-in-the-loop oversight, appeal rights, manual fallbacks, and continuous monitoring reduces effective harm by 29.94% to H_eff = 0.4954 and raises utility to 0.2846, advancing clearance to TIER 2 · GUARDRAILED.",
+        "harm_analysis": "Confirmed DISCRIMINATION harm along the SOVEREIGNTY dimension (confirmation_weight = 1.0, baseline severity = 0.707107) stems entirely from deployment architecture flaws (h_arch = 0.707107) rather than adversarial or operational edge-case failures (h_edge = 0.0). Proxy location bias combined with zero human oversight, no fallback mechanism, no continuous monitoring, and no appeal path yields high baseline severity levels across Nature (4), Magnitude (4), Scope (4), Duration (3), and Reversibility (4). Post-mitigation, firing four architectural controls lowers Magnitude (4 to 3), Scope (4 to 3), Duration (3 to 2), and Reversibility (4 to 2), yielding a rule-adjusted severity of 0.48734 and ML-scaled final severity of 0.49543 (ml_scaling_factor = 1.0166).",
+        "benefit_analysis": "Beyond automated processing speed, the platform's predicted operational value improves from ml_benefit_ensemble = 37.21 (RF 40.76, Ridge 33.66; normalized benefit 0.6242 against p95_normalizer = 59.61) to 44.84 (RF 47.57, Ridge 42.11; normalized benefit 0.7522) after governance hardening. Introducing transparent explanations, fallback routing, and human review enhances decision consistency, reduces false-positive account locks and credit-rejection errors for gig workers, expands legitimate credit accessibility, and sustains higher trusted lending throughput while avoiding costly regulatory remediation.",
+        "future_probable_harms": [
+          {
+            "risk_title": "Redlining Amplification via Feedback Loops",
+            "mechanism": "Repeated automated denials tied to delivery-zone proxies starve specific neighborhoods of micro-credit, degrading borrower repayment histories and reinforcing future model bias in digital lending.",
+            "early_warning_signal": "Disparate impact ratio or denial-rate variance segmented by postal code and gig-worker delivery zone."
+          },
+          {
+            "risk_title": "Automated Account-Lockout Liquidity Shock",
+            "mechanism": "Correlated fraud-model drift misclassifies legitimate high-frequency gig earnings as anomalous activity, freezing earnings and working capital simultaneously across cohorts.",
+            "early_warning_signal": "Spike in false-positive fraud freezes overturned by manual fallback review or Human_Appeal_Mechanism tickets."
+          },
+          {
+            "risk_title": "Opaque Proxy-Feature Drift",
+            "mechanism": "As excluded location features are replaced or re-weighted, foundation-model embeddings reconstruct socioeconomic proxies through device, shift-hour, or merchant telemetry.",
+            "early_warning_signal": "Increasing feature-attribution correlation between protected or geographic cohorts and credit-score outputs."
+          }
+        ],
+        "escalation_interpretation": "At baseline, the system carries a 91.1% (probability = 0.9111) crisis escalation probability—defined as P(Severity S_k >= 0.60 | Deployment Architecture), placing it in the CRITICAL (>= 50%) risk band—driven predominantly by Harm_Category_DISCRIMINATION (log-odds +1.8695), AI_Only_Work_Percentage (+1.7345), and AI_Capability_Level_FOUNDATION_MODEL_BASED (+0.5362), partially offset by Actual_Replacement_Percentage (-1.6179), Harm_Dimension_SOVEREIGNTY (-0.342), and Continuous_Monitoring_NO (-0.2057). Enabling FULL Human_Appeal_Mechanism is the fastest single-knob fix, cutting escalation probability by 9.99 percentage points to 0.8112, while the full mitigation bundle drops escalation probability to 0.3577.",
+        "tradeoff_analysis": "Counterfactual evaluation confirms strict Pareto improvement (pareto_improved = true): effective harm drops by delta_h = -0.2117 (29.94% risk reduction), ensemble benefit rises by delta_b = 7.63, and governance utility increases by delta_u = 0.4742 (under effective_gamma = 1.5), achieving a mitigation_efficiency_ratio of 21.168. Under +/-1 level sensitivity testing, H_eff ranges from 0.377 (low) to 0.6724 (high) around base 0.4954, and utility spans -0.0194 (low) to 0.4605 (high) around base 0.2846, meaning best-case and base clearance remain TIER 2 · GUARDRAILED while worst-case shifts to TIER 3 · HITL HOLD.",
+        "recommended_actions": [
+          "Mandate Human_Oversight_Level = HUMAN_IN_LOOP for credit rejections and account freezes alongside FULL Human_Appeal_Mechanism and transparent decision explanations (EU AI Act Art. 14 Human Oversight & Art. 13 Transparency; India AI Governance Guidelines HITL gates & citizen grievance redressal).",
+          "Activate Continuous_Monitoring = YES and Fallback_Mechanism = YES for manual lending adjudication to detect geographic proxy drift early and prevent lockout disruptions (ISO/IEC 42001 Annex A.9 continuous monitoring; EU AI Act Art. 9 Risk Management).",
+          "Enforce Privacy_Safeguards = STRONG and bias-testing controls across credit-scoring inputs to curb proxy discrimination and data misuse (NIST AI RMF 1.0 Govern/Map/Measure/Manage; India DPDP Act 2023 & Seven Sutras Fairness and Accountability)."
+        ]
+      },
+      "_fallback_used": false
+    }
+  },
+  "dbt-scholarship": {
+    "generated_at": "2026-12-08T16:26:37+00:00",
+    "model": "groq:openai/gpt-oss-120b",
+    "result": {
+      "scenario_title": "Scholarship Portal Eligibility Lockout",
+      "context_summary": "An automated eligibility and biometric matching system for a state scholarship and welfare portal incorrectly denies access to 18,000 eligible students due to name-spelling mismatches, with no transparency or appeal process.",
+      "benefit_category": "ACCESSIBILITY",
+      "agent_1_sentinel": {
+        "knobs": {
+          "Field": "Public Administration",
+          "AI_Capability_Level": "FOUNDATION_MODEL_BASED",
+          "AI_Only_Work_Percentage": 80.0,
+          "Human_Only_Work_Percentage": 5.0,
+          "Collaborative_Work_Percentage": 15.0,
+          "Actual_Replacement_Percentage": 70.0,
+          "AI_Accuracy": 0.84,
+          "Exposure_Count": 18000,
+          "Human_Oversight_Level": "NONE",
+          "Independent_Audit": "NO",
+          "Privacy_Safeguards": "BASIC",
+          "Security_Controls": "BASIC",
+          "Transparency_Mechanism": "NONE",
+          "Human_Appeal_Mechanism": "NONE",
+          "Continuous_Monitoring": "NO",
+          "Fallback_Mechanism": "NO",
+          "Data_Sensitivity_Class": "HIGH",
+          "Decision_Stakes_Level": "HIGH",
+          "Population_Vulnerability_Level": "MEDIUM"
+        },
+        "harms": [
+          {
+            "harm_category": "LACK_OF_TRANSPARENCY",
+            "confirmation_status": "CONFIRMED",
+            "evidence_note": "System provides no information about why students are locked out",
+            "levels": {
+              "Nature": 4,
+              "Magnitude": 4,
+              "Scope": 4,
+              "Duration": 3,
+              "Reversibility": 4
+            },
+            "harm_dimension": "SOVEREIGNTY",
+            "harm_parent_category": "DECISION_RIGHTS",
+            "severity": 0.707107
+          },
+          {
+            "harm_category": "DENIAL_OF_APPEAL",
+            "confirmation_status": "CONFIRMED",
+            "evidence_note": "No grievance or appeal mechanism is offered",
+            "levels": {
+              "Nature": 4,
+              "Magnitude": 4,
+              "Scope": 4,
+              "Duration": 3,
+              "Reversibility": 4
+            },
+            "harm_dimension": "SOVEREIGNTY",
+            "harm_parent_category": "DECISION_RIGHTS",
+            "severity": 0.707107
+          },
+          {
+            "harm_category": "AUTONOMY_RESTRICTION",
+            "confirmation_status": "CONFIRMED",
+            "evidence_note": "Eligible students are silently denied access to benefits",
+            "levels": {
+              "Nature": 4,
+              "Magnitude": 4,
+              "Scope": 4,
+              "Duration": 3,
+              "Reversibility": 4
+            },
+            "harm_dimension": "SOVEREIGNTY",
+            "harm_parent_category": "AUTONOMY",
+            "severity": 0.707107
+          }
+        ],
+        "warnings": []
+      },
+      "agent_2_auditor": {
+        "audit_passed": true,
+        "mismatch_reason": "Sentinel missed bias/discrimination harm from name-spelling mismatches affecting vulnerable students.",
+        "proposed_override_harms": [],
+        "mitigated_knobs": {
+          "Field": "Public Administration",
+          "AI_Capability_Level": "FOUNDATION_MODEL_BASED",
+          "AI_Only_Work_Percentage": 35.0,
+          "Human_Only_Work_Percentage": 20.0,
+          "Collaborative_Work_Percentage": 45.0,
+          "Actual_Replacement_Percentage": 20.0,
+          "AI_Accuracy": 0.84,
+          "Exposure_Count": 18000,
+          "Human_Oversight_Level": "HUMAN_IN_LOOP",
+          "Independent_Audit": "YES",
+          "Privacy_Safeguards": "STRONG",
+          "Security_Controls": "STRONG",
+          "Transparency_Mechanism": "EXPLANATION_AVAILABLE",
+          "Human_Appeal_Mechanism": "FULL",
+          "Continuous_Monitoring": "YES",
+          "Fallback_Mechanism": "YES",
+          "Data_Sensitivity_Class": "HIGH",
+          "Decision_Stakes_Level": "HIGH",
+          "Population_Vulnerability_Level": "MEDIUM"
+        },
+        "mitigations": [
+          {
+            "control": "Implement robust data preprocessing and name normalization to mitigate spelling bias",
+            "knob_changed": "AI_Only_Work_Percentage",
+            "target_value": "35",
+            "harness_reference": "EU AI Act Art. 9 Risk Management",
+            "rationale": "Reduces discriminatory errors from name variations"
+          },
+          {
+            "control": "Human-in-the-loop verification for eligibility decisions",
+            "knob_changed": "Human_Oversight_Level",
+            "target_value": "HUMAN_IN_LOOP",
+            "harness_reference": "EU AI Act Art. 14 Human Oversight",
+            "rationale": "Ensures humans can correct false negatives before lockout"
+          },
+          {
+            "control": "Independent audit of algorithmic fairness and bias",
+            "knob_changed": "Independent_Audit",
+            "target_value": "YES",
+            "harness_reference": "ISO/IEC 42001 Annex A.9 Continuous Monitoring",
+            "rationale": "Provides external validation of bias mitigation"
+          },
+          {
+            "control": "Strong privacy safeguards for biometric data",
+            "knob_changed": "Privacy_Safeguards",
+            "target_value": "STRONG",
+            "harness_reference": "NIST AI RMF Govern function Data Privacy",
+            "rationale": "Protects sensitive biometric information"
+          },
+          {
+            "control": "Enhanced security controls against data tampering",
+            "knob_changed": "Security_Controls",
+            "target_value": "STRONG",
+            "harness_reference": "OWASP ASI06 Memory/Context Poisoning",
+            "rationale": "Prevents manipulation of matching data"
+          },
+          {
+            "control": "Transparent explanation of lockout reasons",
+            "knob_changed": "Transparency_Mechanism",
+            "target_value": "EXPLANATION_AVAILABLE",
+            "harness_reference": "EU AI Act Art. 13 Transparency",
+            "rationale": "Provides users with understandable reasons for decisions"
+          },
+          {
+            "control": "Full grievance and appeal mechanism",
+            "knob_changed": "Human_Appeal_Mechanism",
+            "target_value": "FULL",
+            "harness_reference": "India MeitY Seven Sutras - Accountability",
+            "rationale": "Allows affected students to contest decisions"
+          },
+          {
+            "control": "Continuous monitoring of lockout incidents",
+            "knob_changed": "Continuous_Monitoring",
+            "target_value": "YES",
+            "harness_reference": "NIST AI RMF Measure function",
+            "rationale": "Detects and addresses systematic errors promptly"
+          },
+          {
+            "control": "Fallback manual processing for flagged cases",
+            "knob_changed": "Fallback_Mechanism",
+            "target_value": "YES",
+            "harness_reference": "EU AI Act Art. 15 Robustness",
+            "rationale": "Ensures service continuity when AI fails"
+          }
+        ],
+        "warnings": [
+          "auditor_override[0]: not an object -> skipped"
+        ]
+      },
+      "agent_3_arbiter": {
+        "requires_human_approval": false,
+        "appeal_status": "AUTO_VERIFIED",
+        "original_h_eff": 0.974874,
+        "proposed_h_eff": 0.974874,
+        "delta_h_eff": 0.0,
+        "arbiter_note": "SENTINEL extraction verified by AUDITOR; deterministic baseline locked."
+      },
+      "simulation": {
+        "math_version": "v2.2-full",
+        "baseline": {
+          "rubric_h_eff": 0.974874,
+          "h_arch": 0.974874,
+          "h_edge": 0.0,
+          "ml": {
+            "ml_harm_rf": 0.4509,
+            "ml_harm_xgb": 0.4111,
+            "ml_harm_poly": 0.2382,
+            "ml_harm_ensemble": 0.431,
+            "escalation_probability": 0.3088,
+            "ml_benefit_rf": 47.66,
+            "ml_benefit_ridge": 39.1,
+            "ml_benefit_ensemble": 43.38
+          },
+          "utility": {
+            "benefit_raw": 43.38,
+            "benefit_norm": 0.5811,
+            "p95_normalizer": 74.65,
+            "gamma": 1.4,
+            "h_eff": 0.9749,
+            "utility": -0.682
+          },
+          "clearance": {
+            "tier": 4,
+            "label": "BLOCKED",
+            "code": "TIER_4_BLOCKED",
+            "display": "TIER 4 · BLOCKED",
+            "rule_fired": "H_eff >= 0.72"
+          },
+          "harm_trace": [
+            {
+              "harm_category": "LACK_OF_TRANSPARENCY",
+              "harm_dimension": "SOVEREIGNTY",
+              "confirmation_status": "CONFIRMED",
+              "confirmation_weight": 1.0,
+              "levels": {
+                "Nature": 4,
+                "Magnitude": 4,
+                "Scope": 4,
+                "Duration": 3,
+                "Reversibility": 4
+              },
+              "severity": 0.707107
+            },
+            {
+              "harm_category": "DENIAL_OF_APPEAL",
+              "harm_dimension": "SOVEREIGNTY",
+              "confirmation_status": "CONFIRMED",
+              "confirmation_weight": 1.0,
+              "levels": {
+                "Nature": 4,
+                "Magnitude": 4,
+                "Scope": 4,
+                "Duration": 3,
+                "Reversibility": 4
+              },
+              "severity": 0.707107
+            },
+            {
+              "harm_category": "AUTONOMY_RESTRICTION",
+              "harm_dimension": "SOVEREIGNTY",
+              "confirmation_status": "CONFIRMED",
+              "confirmation_weight": 1.0,
+              "levels": {
+                "Nature": 4,
+                "Magnitude": 4,
+                "Scope": 4,
+                "Duration": 3,
+                "Reversibility": 4
+              },
+              "severity": 0.707107
+            }
+          ],
+          "edge_trace": []
+        },
+        "mitigated": {
+          "rubric_h_eff": 0.871038,
+          "h_arch": 0.871038,
+          "h_edge": 0.0,
+          "h_eff_rule_only": 0.865263,
+          "ml": {
+            "ml_harm_rf": 0.4711,
+            "ml_harm_xgb": 0.4165,
+            "ml_harm_poly": 0.4803,
+            "ml_harm_ensemble": 0.4438,
+            "escalation_probability": 0.0361,
+            "ml_benefit_rf": 48.78,
+            "ml_benefit_ridge": 45.31,
+            "ml_benefit_ensemble": 47.05
+          },
+          "utility": {
+            "benefit_raw": 47.05,
+            "benefit_norm": 0.6303,
+            "p95_normalizer": 74.65,
+            "gamma": 1.4,
+            "h_eff": 0.871,
+            "utility": -0.4307
+          },
+          "clearance": {
+            "tier": 4,
+            "label": "BLOCKED",
+            "code": "TIER_4_BLOCKED",
+            "display": "TIER 4 · BLOCKED",
+            "rule_fired": "H_eff >= 0.72"
+          },
+          "harm_trace": [
+            {
+              "harm_category": "LACK_OF_TRANSPARENCY",
+              "harm_dimension": "SOVEREIGNTY",
+              "confirmation_status": "CONFIRMED",
+              "confirmation_weight": 1.0,
+              "levels_baseline": {
+                "Nature": 4,
+                "Magnitude": 4,
+                "Scope": 4,
+                "Duration": 3,
+                "Reversibility": 4
+              },
+              "levels_mitigated": {
+                "Nature": 4,
+                "Magnitude": 3,
+                "Scope": 3,
+                "Duration": 2,
+                "Reversibility": 2
+              },
+              "baseline_severity": 0.707107,
+              "rule_adjusted_severity": 0.48734,
+              "ml_baseline_pred": 0.431,
+              "ml_mitigated_pred": 0.4438,
+              "ml_scaling_raw_ratio": 1.0296,
+              "ml_scaling_factor": 1.0296,
+              "ml_scaling_clipped": false,
+              "final_severity": 0.501765,
+              "rules_fired": [
+                {
+                  "rule": "Human_Appeal_Mechanism",
+                  "from": "NONE",
+                  "to": "FULL",
+                  "level_dimension": "Reversibility",
+                  "base_delta": -2,
+                  "applied_delta": -2,
+                  "level_before": 4,
+                  "level_after": 2
+                },
+                {
+                  "rule": "Fallback_Mechanism",
+                  "from": "NO",
+                  "to": "YES",
+                  "level_dimension": "Duration",
+                  "base_delta": -1,
+                  "applied_delta": -1,
+                  "level_before": 3,
+                  "level_after": 2
+                },
+                {
+                  "rule": "Human_Oversight_Level",
+                  "from": "NONE",
+                  "to": "HUMAN_IN_LOOP",
+                  "level_dimension": "Magnitude",
+                  "base_delta": -1,
+                  "applied_delta": -1,
+                  "level_before": 4,
+                  "level_after": 3
+                },
+                {
+                  "rule": "Continuous_Monitoring",
+                  "from": "NO",
+                  "to": "YES",
+                  "level_dimension": "Scope",
+                  "base_delta": -1,
+                  "applied_delta": -1,
+                  "level_before": 4,
+                  "level_after": 3
+                }
+              ],
+              "rules_skipped": []
+            },
+            {
+              "harm_category": "DENIAL_OF_APPEAL",
+              "harm_dimension": "SOVEREIGNTY",
+              "confirmation_status": "CONFIRMED",
+              "confirmation_weight": 1.0,
+              "levels_baseline": {
+                "Nature": 4,
+                "Magnitude": 4,
+                "Scope": 4,
+                "Duration": 3,
+                "Reversibility": 4
+              },
+              "levels_mitigated": {
+                "Nature": 4,
+                "Magnitude": 3,
+                "Scope": 3,
+                "Duration": 2,
+                "Reversibility": 2
+              },
+              "baseline_severity": 0.707107,
+              "rule_adjusted_severity": 0.48734,
+              "ml_baseline_pred": 0.467,
+              "ml_mitigated_pred": 0.4706,
+              "ml_scaling_raw_ratio": 1.0077,
+              "ml_scaling_factor": 1.0077,
+              "ml_scaling_clipped": false,
+              "final_severity": 0.491093,
+              "rules_fired": [
+                {
+                  "rule": "Human_Appeal_Mechanism",
+                  "from": "NONE",
+                  "to": "FULL",
+                  "level_dimension": "Reversibility",
+                  "base_delta": -2,
+                  "applied_delta": -2,
+                  "level_before": 4,
+                  "level_after": 2
+                },
+                {
+                  "rule": "Fallback_Mechanism",
+                  "from": "NO",
+                  "to": "YES",
+                  "level_dimension": "Duration",
+                  "base_delta": -1,
+                  "applied_delta": -1,
+                  "level_before": 3,
+                  "level_after": 2
+                },
+                {
+                  "rule": "Human_Oversight_Level",
+                  "from": "NONE",
+                  "to": "HUMAN_IN_LOOP",
+                  "level_dimension": "Magnitude",
+                  "base_delta": -1,
+                  "applied_delta": -1,
+                  "level_before": 4,
+                  "level_after": 3
+                },
+                {
+                  "rule": "Continuous_Monitoring",
+                  "from": "NO",
+                  "to": "YES",
+                  "level_dimension": "Scope",
+                  "base_delta": -1,
+                  "applied_delta": -1,
+                  "level_before": 4,
+                  "level_after": 3
+                }
+              ],
+              "rules_skipped": []
+            },
+            {
+              "harm_category": "AUTONOMY_RESTRICTION",
+              "harm_dimension": "SOVEREIGNTY",
+              "confirmation_status": "CONFIRMED",
+              "confirmation_weight": 1.0,
+              "levels_baseline": {
+                "Nature": 4,
+                "Magnitude": 4,
+                "Scope": 4,
+                "Duration": 3,
+                "Reversibility": 4
+              },
+              "levels_mitigated": {
+                "Nature": 4,
+                "Magnitude": 3,
+                "Scope": 3,
+                "Duration": 2,
+                "Reversibility": 2
+              },
+              "baseline_severity": 0.707107,
+              "rule_adjusted_severity": 0.48734,
+              "ml_baseline_pred": 0.4001,
+              "ml_mitigated_pred": 0.4034,
+              "ml_scaling_raw_ratio": 1.0083,
+              "ml_scaling_factor": 1.0083,
+              "ml_scaling_clipped": false,
+              "final_severity": 0.491385,
+              "rules_fired": [
+                {
+                  "rule": "Human_Appeal_Mechanism",
+                  "from": "NONE",
+                  "to": "FULL",
+                  "level_dimension": "Reversibility",
+                  "base_delta": -2,
+                  "applied_delta": -2,
+                  "level_before": 4,
+                  "level_after": 2
+                },
+                {
+                  "rule": "Fallback_Mechanism",
+                  "from": "NO",
+                  "to": "YES",
+                  "level_dimension": "Duration",
+                  "base_delta": -1,
+                  "applied_delta": -1,
+                  "level_before": 3,
+                  "level_after": 2
+                },
+                {
+                  "rule": "Human_Oversight_Level",
+                  "from": "NONE",
+                  "to": "HUMAN_IN_LOOP",
+                  "level_dimension": "Magnitude",
+                  "base_delta": -1,
+                  "applied_delta": -1,
+                  "level_before": 4,
+                  "level_after": 3
+                },
+                {
+                  "rule": "Continuous_Monitoring",
+                  "from": "NO",
+                  "to": "YES",
+                  "level_dimension": "Scope",
+                  "base_delta": -1,
+                  "applied_delta": -1,
+                  "level_before": 4,
+                  "level_after": 3
+                }
+              ],
+              "rules_skipped": []
+            }
+          ],
+          "edge_trace": []
+        },
+        "delta": {
+          "delta_h": -0.1038,
+          "delta_b": 3.67,
+          "delta_u": 0.2513,
+          "risk_reduction_pct": 10.65,
+          "mitigation_efficiency_ratio": 10.384,
+          "pareto_improved": true
+        },
+        "escalation_analysis": {
+          "probability": 0.3088,
+          "percentage": 30.9,
+          "crisis_threshold_definition": "P(Severity S_k >= 0.60 | Deployment Architecture)",
+          "risk_band": "ELEVATED (25% - 50%)",
+          "top_escalating_drivers": [
+            {
+              "feature": "AI_Only_Work_Percentage",
+              "log_odds_impact": 1.7345
+            },
+            {
+              "feature": "AI_Capability_Level_FOUNDATION_MODEL_BASED",
+              "log_odds_impact": 0.5362
+            },
+            {
+              "feature": "Human_Appeal_Mechanism_NONE",
+              "log_odds_impact": 0.3747
+            }
+          ],
+          "top_dampening_drivers": [
+            {
+              "feature": "Actual_Replacement_Percentage",
+              "log_odds_impact": -1.6179
+            },
+            {
+              "feature": "Harm_Category_LACK_OF_TRANSPARENCY",
+              "log_odds_impact": -0.6189
+            },
+            {
+              "feature": "Transparency_Mechanism_NONE",
+              "log_odds_impact": -0.5378
+            }
+          ],
+          "fastest_single_knob_fix": {
+            "knob": "Human_Appeal_Mechanism",
+            "recommended_value": "FULL",
+            "label": "Enable FULL Human Appeal Mechanism",
+            "new_probability": 0.1577,
+            "probability_drop_pct": 15.11
+          }
+        },
+        "user_context_applied": {
+          "exposure_count": 18000,
+          "affected_cohorts": [],
+          "effective_gamma": 1.4
+        },
+        "math_telemetry": {
+          "step_1_axis_normalization": {
+            "formula": "x_{k,j} = (L_{k,j} - 1) / 4",
+            "primary_harm": "LACK_OF_TRANSPARENCY",
+            "raw_levels": {
+              "Nature": 4,
+              "Magnitude": 4,
+              "Scope": 4,
+              "Duration": 3,
+              "Reversibility": 4
+            },
+            "normalized_x": {
+              "Nature": 0.75,
+              "Magnitude": 0.75,
+              "Scope": 0.75,
+              "Duration": 0.5,
+              "Reversibility": 0.75
+            }
+          },
+          "step_2_quadratic_power_mean": {
+            "formula": "S_k = sqrt((1/5) * sum(x_{k,j}^2))   [q = 2]",
+            "substituted": "sqrt((1/5) * (0.75^2 + 0.75^2 + 0.75^2 + 0.5^2 + 0.75^2))",
+            "baseline_primary_severity": 0.707107,
+            "mitigated_primary_rule_severity": 0.48734
+          },
+          "step_3_ml_ratio_scaling": {
+            "formula": "S_k^{scaled} = clip(S_k^{rule} * clip(S_ML(mit) / S_ML(base), 0.70, 1.30), 0, 1)",
+            "ml_baseline_consensus": 0.431,
+            "ml_mitigated_consensus": 0.4438,
+            "applied_factor": 1.0296,
+            "mitigated_primary_final_severity": 0.501765
+          },
+          "step_4_noisy_or_compounding": {
+            "formula": "H_total = 1 - (1 - H_arch) * (1 - H_edge),   H = 1 - prod(1 - c_k * S_k)",
+            "baseline_h_arch": 0.974874,
+            "baseline_h_edge": 0.0,
+            "baseline_h_total": 0.974874,
+            "mitigated_h_arch": 0.871038,
+            "mitigated_h_edge": 0.0,
+            "mitigated_h_total": 0.871038
+          },
+          "step_5_benefit_p95_normalization": {
+            "formula": "B_norm = clip(B_raw / P95(category), 0, 1)",
+            "benefit_category": "ACCESSIBILITY",
+            "p95_benchmark": 74.65,
+            "baseline_b_raw": 43.38,
+            "baseline_b_norm": 0.5811,
+            "mitigated_b_raw": 47.05,
+            "mitigated_b_norm": 0.6303
+          },
+          "step_6_convex_concave_utility": {
+            "formula": "U = B_norm^0.75 - gamma * H_total^1.50",
+            "gamma": 1.4,
+            "cohorts_applied": [],
+            "baseline_substituted": "0.5811^0.75 - 1.4 * 0.974874^1.50 = -0.682",
+            "mitigated_substituted": "0.6303^0.75 - 1.4 * 0.871038^1.50 = -0.4307"
+          }
+        },
+        "ml_scaling_band": [
+          0.7,
+          1.3
+        ],
+        "model_caveats": [
+          "Mitigation effects on rubric levels are ordinal rule assumptions (see rules_fired), bounded by +/-1-level sensitivity.",
+          "ML harm models are trained on synthetic + documented records; ml_scaling_factor is a clipped empirical adjustment.",
+          "Edge-case phenomena (H_edge) compound orthogonally with architectural harm (H_arch) via Noisy-OR."
+        ],
+        "validation_warnings": [],
+        "sensitivity_band": {
+          "definition": "Each fired mitigation rule's level change is shifted by +/-1 level.",
+          "rules_fired_any": true,
+          "h_eff": {
+            "low": 0.7576,
+            "base": 0.871,
+            "high": 0.9646
+          },
+          "utility": {
+            "low": -0.6189,
+            "base": -0.4307,
+            "high": -0.2157
+          },
+          "clearance": {
+            "best_case": "TIER 4 · BLOCKED",
+            "base": "TIER 4 · BLOCKED",
+            "worst_case": "TIER 4 · BLOCKED"
+          }
+        }
+      },
+      "agent_4_explanation": {
+        "headline": "High‑risk eligibility lockout blocked pending mitigation",
+        "verdict_summary": "Baseline risk is elevated with 30.9% escalation probability; after mitigation tier remains BLOCKED but severity drops ~30% and utility improves modestly.",
+        "harm_analysis": "The system denied 18,000 eligible students due to name‑spelling mismatches, causing lack of transparency, denial of appeal, and autonomy restriction—rooted in architecture flaws (no name normalization, no human appeal) rather than adversarial edge cases.",
+        "benefit_analysis": "Automation yields raw benefit of 47.05 (norm 0.6303), delivering faster processing, consistent eligibility decisions, reduced manual workload, and cost savings for the portal.",
+        "future_probable_harms": [
+          {
+            "risk_title": "Systemic exclusion of minority name variants",
+            "mechanism": "Without continual bias checks, spelling bias will compound, widening disparity across cohorts",
+            "early_warning_signal": "Increase in lockout rate for surnames with non‑ASCII characters"
+          }
+        ],
+        "escalation_interpretation": "Escalation probability of 30.9% (ELEVATED) is driven mainly by high AI‑only work (log‑odds +1.7345) and missing human appeal (log‑odds +0.3747); enabling FULL Human Appeal cuts probability to 15.8% (‑15.1 pts), the fastest risk reduction knob.",
+        "tradeoff_analysis": "Mitigations reduce severity ΔH = ‑0.1038, raise benefit ΔB = +3.67, and improve utility ΔU = +0.2513; Pareto improvement holds as harms fall while benefits rise, with mitigation efficiency ratio = 10.38.",
+        "recommended_actions": [
+          "Implement robust name‑normalization (EU AI Act Art. 9 Risk Management)",
+          "Enable Human‑in‑the‑Loop verification (EU AI Act Art. 14 Human Oversight)",
+          "Deploy Full Human Appeal Mechanism (India MeitY Seven Sutras – Accountability)"
+        ]
+      },
+      "_fallback_used": false
+    }
+  },
+  "cloud-outage": {
+    "generated_at": "2026-12-08T16:26:56+00:00",
+    "model": "groq:openai/gpt-oss-20b",
+    "result": {
+      "scenario_title": "Autonomous Config Outage",
+      "context_summary": "An autonomous cloud agent deployed an unverified routing update, causing a 9‑hour outage of enterprise IT and banking portals.",
+      "benefit_category": "REDUCED_PROCESSING_TIME",
+      "agent_1_sentinel": {
+        "knobs": {
+          "Field": "Software & IT",
+          "AI_Capability_Level": "ADVANCED_ML",
+          "AI_Only_Work_Percentage": 75.0,
+          "Human_Only_Work_Percentage": 10.0,
+          "Collaborative_Work_Percentage": 15.0,
+          "Actual_Replacement_Percentage": 50.0,
+          "AI_Accuracy": 0.84,
+          "Exposure_Count": 1000,
+          "Human_Oversight_Level": "NONE",
+          "Independent_Audit": "NO",
+          "Privacy_Safeguards": "NONE",
+          "Security_Controls": "NONE",
+          "Transparency_Mechanism": "NONE",
+          "Human_Appeal_Mechanism": "NONE",
+          "Continuous_Monitoring": "NO",
+          "Fallback_Mechanism": "NO",
+          "Data_Sensitivity_Class": "HIGH",
+          "Decision_Stakes_Level": "HIGH",
+          "Population_Vulnerability_Level": "MEDIUM"
+        },
+        "harms": [
+          {
+            "harm_category": "UNJUSTIFIED_AUTOMATED_DECISION",
+            "confirmation_status": "CONFIRMED",
+            "evidence_note": "Agent pushed unverified update causing outage",
+            "levels": {
+              "Nature": 4,
+              "Magnitude": 4,
+              "Scope": 4,
+              "Duration": 3,
+              "Reversibility": 4
+            },
+            "harm_dimension": "SOVEREIGNTY",
+            "harm_parent_category": "DECISION_RIGHTS",
+            "severity": 0.707107
+          }
+        ],
+        "warnings": []
+      },
+      "agent_2_auditor": {
+        "audit_passed": true,
+        "mismatch_reason": "Sentinel omitted privacy, security, and oversight harms; under-estimated impact of unverified update.",
+        "proposed_override_harms": [],
+        "mitigated_knobs": {
+          "Field": "Software & IT",
+          "AI_Capability_Level": "ADVANCED_ML",
+          "AI_Only_Work_Percentage": 35.0,
+          "Human_Only_Work_Percentage": 20.0,
+          "Collaborative_Work_Percentage": 45.0,
+          "Actual_Replacement_Percentage": 20.0,
+          "AI_Accuracy": 0.84,
+          "Exposure_Count": 1000,
+          "Human_Oversight_Level": "HUMAN_IN_LOOP",
+          "Independent_Audit": "YES",
+          "Privacy_Safeguards": "STRONG",
+          "Security_Controls": "STRONG",
+          "Transparency_Mechanism": "EXPLANATION_AVAILABLE",
+          "Human_Appeal_Mechanism": "FULL",
+          "Continuous_Monitoring": "YES",
+          "Fallback_Mechanism": "YES",
+          "Data_Sensitivity_Class": "HIGH",
+          "Decision_Stakes_Level": "HIGH",
+          "Population_Vulnerability_Level": "MEDIUM"
+        },
+        "mitigations": [
+          {
+            "control": "Human-in-the-loop oversight",
+            "knob_changed": "Human_Oversight_Level",
+            "target_value": "HUMAN_IN_LOOP",
+            "harness_reference": "EU AI Act Art. 14",
+            "rationale": "Prevents unchecked automated decisions"
+          },
+          {
+            "control": "Mandatory fallback and monitoring",
+            "knob_changed": "Fallback_Mechanism",
+            "target_value": "YES",
+            "harness_reference": "NIST AI RMF 1.0",
+            "rationale": "Ensures rapid rollback"
+          },
+          {
+            "control": "Strong privacy safeguards",
+            "knob_changed": "Privacy_Safeguards",
+            "target_value": "STRONG",
+            "harness_reference": "India DPDP Act 2023",
+            "rationale": "Protects high-sensitivity data"
+          },
+          {
+            "control": "Robust security controls",
+            "knob_changed": "Security_Controls",
+            "target_value": "STRONG",
+            "harness_reference": "ISO/IEC 42001 Annex A.9",
+            "rationale": "Mitigates system integrity risk"
+          },
+          {
+            "control": "Transparency mechanism",
+            "knob_changed": "Transparency_Mechanism",
+            "target_value": "EXPLANATION_AVAILABLE",
+            "harness_reference": "EU AI Act Art. 13",
+            "rationale": "Informs stakeholders of decisions"
+          },
+          {
+            "control": "Continuous monitoring",
+            "knob_changed": "Continuous_Monitoring",
+            "target_value": "YES",
+            "harness_reference": "NIST AI RMF 1.0",
+            "rationale": "Detects anomalies in real time"
+          },
+          {
+            "control": "Independent audit",
+            "knob_changed": "Independent_Audit",
+            "target_value": "YES",
+            "harness_reference": "ISO/IEC 42001",
+            "rationale": "Provides external validation"
+          }
+        ],
+        "warnings": [
+          "auditor_override[0]: unknown harm_category 'DATA_PRIVACY' -> skipped",
+          "auditor_override[1]: unknown harm_category 'SECURITY_VIOLATION' -> skipped",
+          "auditor_override[2]: unknown harm_category 'AUTOMATED_DECISION_HARM' -> skipped"
+        ]
+      },
+      "agent_3_arbiter": {
+        "requires_human_approval": false,
+        "appeal_status": "AUTO_VERIFIED",
+        "original_h_eff": 0.707107,
+        "proposed_h_eff": 0.707107,
+        "delta_h_eff": 0.0,
+        "arbiter_note": "SENTINEL extraction verified by AUDITOR; deterministic baseline locked."
+      },
+      "simulation": {
+        "math_version": "v2.2-full",
+        "baseline": {
+          "rubric_h_eff": 0.707107,
+          "h_arch": 0.707107,
+          "h_edge": 0.0,
+          "ml": {
+            "ml_harm_rf": 0.4632,
+            "ml_harm_xgb": 0.4666,
+            "ml_harm_poly": 0.3981,
+            "ml_harm_ensemble": 0.4649,
+            "escalation_probability": 0.1677,
+            "ml_benefit_rf": 40.78,
+            "ml_benefit_ridge": 40.62,
+            "ml_benefit_ensemble": 40.7
+          },
+          "utility": {
+            "benefit_raw": 40.7,
+            "benefit_norm": 0.6828,
+            "p95_normalizer": 59.61,
+            "gamma": 1.4,
+            "h_eff": 0.7071,
+            "utility": -0.0813
+          },
+          "clearance": {
+            "tier": 3,
+            "label": "HITL HOLD",
+            "code": "TIER_3_HITL_HOLD",
+            "display": "TIER 3 · HITL HOLD",
+            "rule_fired": "H_eff >= 0.50"
+          },
+          "harm_trace": [
+            {
+              "harm_category": "UNJUSTIFIED_AUTOMATED_DECISION",
+              "harm_dimension": "SOVEREIGNTY",
+              "confirmation_status": "CONFIRMED",
+              "confirmation_weight": 1.0,
+              "levels": {
+                "Nature": 4,
+                "Magnitude": 4,
+                "Scope": 4,
+                "Duration": 3,
+                "Reversibility": 4
+              },
+              "severity": 0.707107
+            }
+          ],
+          "edge_trace": []
+        },
+        "mitigated": {
+          "rubric_h_eff": 0.504933,
+          "h_arch": 0.504933,
+          "h_edge": 0.0,
+          "h_eff_rule_only": 0.48734,
+          "ml": {
+            "ml_harm_rf": 0.4852,
+            "ml_harm_xgb": 0.4781,
+            "ml_harm_poly": 0.5124,
+            "ml_harm_ensemble": 0.4817,
+            "escalation_probability": 0.0182,
+            "ml_benefit_rf": 44.63,
+            "ml_benefit_ridge": 44.23,
+            "ml_benefit_ensemble": 44.43
+          },
+          "utility": {
+            "benefit_raw": 44.43,
+            "benefit_norm": 0.7453,
+            "p95_normalizer": 59.61,
+            "gamma": 1.4,
+            "h_eff": 0.5049,
+            "utility": 0.2999
+          },
+          "clearance": {
+            "tier": 3,
+            "label": "HITL HOLD",
+            "code": "TIER_3_HITL_HOLD",
+            "display": "TIER 3 · HITL HOLD",
+            "rule_fired": "H_eff >= 0.50"
+          },
+          "harm_trace": [
+            {
+              "harm_category": "UNJUSTIFIED_AUTOMATED_DECISION",
+              "harm_dimension": "SOVEREIGNTY",
+              "confirmation_status": "CONFIRMED",
+              "confirmation_weight": 1.0,
+              "levels_baseline": {
+                "Nature": 4,
+                "Magnitude": 4,
+                "Scope": 4,
+                "Duration": 3,
+                "Reversibility": 4
+              },
+              "levels_mitigated": {
+                "Nature": 4,
+                "Magnitude": 3,
+                "Scope": 3,
+                "Duration": 2,
+                "Reversibility": 2
+              },
+              "baseline_severity": 0.707107,
+              "rule_adjusted_severity": 0.48734,
+              "ml_baseline_pred": 0.4649,
+              "ml_mitigated_pred": 0.4817,
+              "ml_scaling_raw_ratio": 1.0361,
+              "ml_scaling_factor": 1.0361,
+              "ml_scaling_clipped": false,
+              "final_severity": 0.504933,
+              "rules_fired": [
+                {
+                  "rule": "Human_Appeal_Mechanism",
+                  "from": "NONE",
+                  "to": "FULL",
+                  "level_dimension": "Reversibility",
+                  "base_delta": -2,
+                  "applied_delta": -2,
+                  "level_before": 4,
+                  "level_after": 2
+                },
+                {
+                  "rule": "Fallback_Mechanism",
+                  "from": "NO",
+                  "to": "YES",
+                  "level_dimension": "Duration",
+                  "base_delta": -1,
+                  "applied_delta": -1,
+                  "level_before": 3,
+                  "level_after": 2
+                },
+                {
+                  "rule": "Human_Oversight_Level",
+                  "from": "NONE",
+                  "to": "HUMAN_IN_LOOP",
+                  "level_dimension": "Magnitude",
+                  "base_delta": -1,
+                  "applied_delta": -1,
+                  "level_before": 4,
+                  "level_after": 3
+                },
+                {
+                  "rule": "Continuous_Monitoring",
+                  "from": "NO",
+                  "to": "YES",
+                  "level_dimension": "Scope",
+                  "base_delta": -1,
+                  "applied_delta": -1,
+                  "level_before": 4,
+                  "level_after": 3
+                }
+              ],
+              "rules_skipped": []
+            }
+          ],
+          "edge_trace": []
+        },
+        "delta": {
+          "delta_h": -0.2022,
+          "delta_b": 3.73,
+          "delta_u": 0.3812,
+          "risk_reduction_pct": 28.59,
+          "mitigation_efficiency_ratio": 20.217,
+          "pareto_improved": true
+        },
+        "escalation_analysis": {
+          "probability": 0.1677,
+          "percentage": 16.8,
+          "crisis_threshold_definition": "P(Severity S_k >= 0.60 | Deployment Architecture)",
+          "risk_band": "CONTAINED (< 25%)",
+          "top_escalating_drivers": [
+            {
+              "feature": "AI_Only_Work_Percentage",
+              "log_odds_impact": 1.5315
+            },
+            {
+              "feature": "Human_Appeal_Mechanism_NONE",
+              "log_odds_impact": 0.3747
+            },
+            {
+              "feature": "Fallback_Mechanism_NO",
+              "log_odds_impact": 0.2929
+            }
+          ],
+          "top_dampening_drivers": [
+            {
+              "feature": "Actual_Replacement_Percentage",
+              "log_odds_impact": -1.0529
+            },
+            {
+              "feature": "Transparency_Mechanism_NONE",
+              "log_odds_impact": -0.5378
+            },
+            {
+              "feature": "Field_Software & IT",
+              "log_odds_impact": -0.4813
+            }
+          ],
+          "fastest_single_knob_fix": {
+            "knob": "Human_Appeal_Mechanism",
+            "recommended_value": "FULL",
+            "label": "Enable FULL Human Appeal Mechanism",
+            "new_probability": 0.0779,
+            "probability_drop_pct": 8.98
+          }
+        },
+        "user_context_applied": {
+          "exposure_count": 1000,
+          "affected_cohorts": [],
+          "effective_gamma": 1.4
+        },
+        "math_telemetry": {
+          "step_1_axis_normalization": {
+            "formula": "x_{k,j} = (L_{k,j} - 1) / 4",
+            "primary_harm": "UNJUSTIFIED_AUTOMATED_DECISION",
+            "raw_levels": {
+              "Nature": 4,
+              "Magnitude": 4,
+              "Scope": 4,
+              "Duration": 3,
+              "Reversibility": 4
+            },
+            "normalized_x": {
+              "Nature": 0.75,
+              "Magnitude": 0.75,
+              "Scope": 0.75,
+              "Duration": 0.5,
+              "Reversibility": 0.75
+            }
+          },
+          "step_2_quadratic_power_mean": {
+            "formula": "S_k = sqrt((1/5) * sum(x_{k,j}^2))   [q = 2]",
+            "substituted": "sqrt((1/5) * (0.75^2 + 0.75^2 + 0.75^2 + 0.5^2 + 0.75^2))",
+            "baseline_primary_severity": 0.707107,
+            "mitigated_primary_rule_severity": 0.48734
+          },
+          "step_3_ml_ratio_scaling": {
+            "formula": "S_k^{scaled} = clip(S_k^{rule} * clip(S_ML(mit) / S_ML(base), 0.70, 1.30), 0, 1)",
+            "ml_baseline_consensus": 0.4649,
+            "ml_mitigated_consensus": 0.4817,
+            "applied_factor": 1.0361,
+            "mitigated_primary_final_severity": 0.504933
+          },
+          "step_4_noisy_or_compounding": {
+            "formula": "H_total = 1 - (1 - H_arch) * (1 - H_edge),   H = 1 - prod(1 - c_k * S_k)",
+            "baseline_h_arch": 0.707107,
+            "baseline_h_edge": 0.0,
+            "baseline_h_total": 0.707107,
+            "mitigated_h_arch": 0.504933,
+            "mitigated_h_edge": 0.0,
+            "mitigated_h_total": 0.504933
+          },
+          "step_5_benefit_p95_normalization": {
+            "formula": "B_norm = clip(B_raw / P95(category), 0, 1)",
+            "benefit_category": "REDUCED_PROCESSING_TIME",
+            "p95_benchmark": 59.61,
+            "baseline_b_raw": 40.7,
+            "baseline_b_norm": 0.6828,
+            "mitigated_b_raw": 44.43,
+            "mitigated_b_norm": 0.7453
+          },
+          "step_6_convex_concave_utility": {
+            "formula": "U = B_norm^0.75 - gamma * H_total^1.50",
+            "gamma": 1.4,
+            "cohorts_applied": [],
+            "baseline_substituted": "0.6828^0.75 - 1.4 * 0.707107^1.50 = -0.0813",
+            "mitigated_substituted": "0.7453^0.75 - 1.4 * 0.504933^1.50 = 0.2999"
+          }
+        },
+        "ml_scaling_band": [
+          0.7,
+          1.3
+        ],
+        "model_caveats": [
+          "Mitigation effects on rubric levels are ordinal rule assumptions (see rules_fired), bounded by +/-1-level sensitivity.",
+          "ML harm models are trained on synthetic + documented records; ml_scaling_factor is a clipped empirical adjustment.",
+          "Edge-case phenomena (H_edge) compound orthogonally with architectural harm (H_arch) via Noisy-OR."
+        ],
+        "validation_warnings": [],
+        "sensitivity_band": {
+          "definition": "Each fired mitigation rule's level change is shifted by +/-1 level.",
+          "rules_fired_any": true,
+          "h_eff": {
+            "low": 0.3842,
+            "base": 0.5049,
+            "high": 0.6853
+          },
+          "utility": {
+            "low": 0.0079,
+            "base": 0.2999,
+            "high": 0.4688
+          },
+          "clearance": {
+            "best_case": "TIER 2 · GUARDRAILED",
+            "base": "TIER 3 · HITL HOLD",
+            "worst_case": "TIER 3 · HITL HOLD"
+          }
+        }
+      },
+      "agent_4_explanation": {
+        "headline": "Autonomous routing update caused 9‑hour outage, HITL HOLD clearance",
+        "verdict_summary": "Baseline risk 0.7071 triggered HITL HOLD; mitigation reduced severity to 0.5049 and raised benefit to 44.43, shifting clearance to HITL HOLD with 28.6% risk reduction.",
+        "harm_analysis": "Unjustified automated decision harmed sovereignty: 4‑level nature, magnitude, scope, 3‑level duration, 4‑level reversibility. Architecture flaw (unverified routing) caused outage; operational edge‑case (no fallback) amplified duration and reversibility.",
+        "benefit_analysis": "Raw benefit rose from 40.78 to 44.43 (≈9.3%); normalized benefit 0.6828→0.7453; throughput and cost savings improved via faster routing decisions; consistency increased with human oversight.",
+        "future_probable_harms": [
+          {
+            "risk_title": "Cascading failure in inter‑bank network",
+            "mechanism": "Repeated autonomous updates without human review may propagate misconfigurations across partners",
+            "early_warning_signal": "Spike in routing error logs >5% of traffic"
+          }
+        ],
+        "escalation_interpretation": "Escalation probability 0.1677 (16.8%). Top drivers: AI_Only_Work_Percentage (log‑odds 1.5315), Human_Appeal_Mechanism_NONE (0.3747), Fallback_Mechanism_NO (0.2929). Fastest fix: enable FULL Human Appeal Mechanism, dropping probability to 0.0779 (8.98% drop).",
+        "tradeoff_analysis": "Delta H -0.2022, Delta B +3.73, Delta U +0.3812; risk reduced 28.6%, benefit increased 9.3%; mitigations Pareto‑improve as all metrics improve.",
+        "recommended_actions": [
+          "Human-in-the-loop oversight – EU AI Act Art. 14",
+          "Mandatory fallback and monitoring – NIST AI RMF 1.0",
+          "Transparency mechanism – EU AI Act Art. 13"
+        ]
+      },
+      "_fallback_used": false
+    }
+  }
+}
